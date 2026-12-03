@@ -1,0 +1,215 @@
+---
+title: "MATH 122 — Exam 3: Solutions"
+format:
+  pdf:
+    documentclass: article
+    papersize: letter
+    fontsize: 11pt
+    geometry:
+      - margin=0.75in
+    include-in-header:
+      text: |
+        \pagestyle{plain}
+---
+
+## Problem 1 (Section 9.1: L'Hôpital's Rule)
+
+Determine whether $\left\{ \dfrac{\ln n}{n^2+n+1} \right\}_{n=1}^{+\infty}$ converges. If it converges, find its limit.
+
+### Solution
+
+Let $f(x) = \dfrac{\ln x}{x^2+x+1}$. As $x \to +\infty$ this has the form $\dfrac{\infty}{\infty}$. Apply L'Hôpital's Rule:
+$$
+\lim_{x\to+\infty} \frac{\ln x}{x^2+x+1} = \lim_{x\to+\infty} \frac{1/x}{2x+1} = \lim_{x\to+\infty} \frac{1}{x(2x+1)} = \lim_{x\to+\infty} \frac{1}{2x^2+x} = 0.
+$$
+Since $f(x) \to 0$ as $x \to +\infty$, the sequence $a_n = f(n)$ also goes to $0$.
+
+**Answer:** the sequence converges to $0$.
+
+---
+
+## Problem 2 (Section 9.1: Squeezing Theorem)
+
+Find $\displaystyle\lim_{n\to+\infty} \frac{n + \cos n}{4n + 3}$.
+
+### Solution
+
+Since $-1 \le \cos n \le 1$,
+$$
+\frac{n - 1}{4n + 3} \le \frac{n + \cos n}{4n + 3} \le \frac{n + 1}{4n + 3}.
+$$
+Dividing top and bottom by $n$:
+$$
+\lim_{n\to+\infty} \frac{n - 1}{4n + 3} = \lim_{n\to+\infty} \frac{1 - \frac1n}{4 + \frac3n} = \frac14, \qquad \lim_{n\to+\infty} \frac{n + 1}{4n + 3} = \lim_{n\to+\infty} \frac{1 + \frac1n}{4 + \frac3n} = \frac14.
+$$
+Both bounds go to $\frac14$, so by the Squeezing Theorem:
+
+**Answer:** $\displaystyle\lim_{n\to+\infty} \frac{n + \cos n}{4n + 3} = \frac14$.
+
+---
+
+## Problem 3 (Section 9.1: Squeezing Theorem)
+
+Find $\displaystyle\lim_{n\to+\infty} \left(2^{n} + 7^{n}\right)^{1/n}$.
+
+### Solution
+
+Since $0 < 2^n \le 7^n$,
+$$
+7^{n} \le 2^{n} + 7^{n} \le 7^{n} + 7^{n} = 2 \cdot 7^{n}.
+$$
+Take the $n$th root of each part:
+$$
+7 \le \left(2^{n} + 7^{n}\right)^{1/n} \le 2^{1/n} \cdot 7.
+$$
+Since $2^{1/n} \to 2^{0} = 1$, the right side goes to $7$, and the left side is the constant $7$. By the Squeezing Theorem:
+
+**Answer:** $\displaystyle\lim_{n\to+\infty} \left(2^{n} + 7^{n}\right)^{1/n} = 7$.
+
+---
+
+## Problem 4 (Section 9.1: Recursive Sequences)
+
+Assume the sequence $a_1 = 1$, $a_{n+1} = \dfrac12\left(a_n + \dfrac{7}{a_n}\right)$ converges and all of its terms are positive. Find its limit.
+
+### Solution
+
+Let $L = \lim_{n\to+\infty} a_n$. Then also $a_{n+1} \to L$. Take the limit of both sides of the recursion:
+$$
+L = \frac12\left(L + \frac{7}{L}\right) \;\Longrightarrow\; 2L = L + \frac{7}{L} \;\Longrightarrow\; L = \frac{7}{L} \;\Longrightarrow\; L^{2} = 7.
+$$
+So $L = \sqrt7$ or $L = -\sqrt7$. All terms are positive, so $L \ne -\sqrt7$.
+
+**Answer:** $L = \sqrt{7}$.
+
+---
+
+## Problem 5 (Section 9.2: Difference Test)
+
+Show that $\left\{ \dfrac{n}{4n + 1} \right\}_{n=1}^{+\infty}$ is strictly increasing or strictly decreasing.
+
+### Solution
+
+$a_n = \dfrac{n}{4n+1}$ and $a_{n+1} = \dfrac{n+1}{4(n+1)+1} = \dfrac{n+1}{4n+5}$. Then
+$$
+\begin{aligned}
+a_{n+1} - a_n &= \frac{n+1}{4n+5} - \frac{n}{4n+1} = \frac{(n+1)(4n+1) - n(4n+5)}{(4n+5)(4n+1)}\\
+&= \frac{(4n^{2} + 5n + 1) - (4n^{2} + 5n)}{(4n+5)(4n+1)} = \frac{1}{(4n+5)(4n+1)}.
+\end{aligned}
+$$
+For $n \ge 1$ the numerator and denominator are both positive, so $a_{n+1} - a_n > 0$.
+
+**Answer:** the sequence is strictly increasing.
+
+---
+
+## Problem 6 (Section 9.2: Ratio Test)
+
+Show that $\left\{ \dfrac{n}{4^{n}} \right\}_{n=1}^{+\infty}$ is strictly increasing or strictly decreasing.
+
+### Solution
+
+All terms are positive, so we may use the ratio. $a_{n+1} = \dfrac{n+1}{4^{n+1}}$, and $4^{n+1} = 4 \cdot 4^{n}$, so
+$$
+\frac{a_{n+1}}{a_n} = \frac{n+1}{4 \cdot 4^{n}} \cdot \frac{4^{n}}{n} = \frac{n+1}{4n}.
+$$
+For $n \ge 1$, $4n = n + 3n \ge n + 3 > n + 1$, so $\dfrac{a_{n+1}}{a_n} < 1$.
+
+**Answer:** the sequence is strictly decreasing.
+
+---
+
+## Problem 7 (Section 9.3: Geometric Series)
+
+Determine whether $\displaystyle\sum_{k=0}^{\infty} \frac{4}{3^{k}} = 4 + \frac43 + \frac{4}{3^{2}} + \cdots$ converges. If it converges, find its sum.
+
+### Solution
+
+The first term ($k = 0$) is $a = 4$. Each term is the previous one times $r = \dfrac13$ (check: $4 \cdot \dfrac13 = \dfrac43$).
+
+Since $|r| = \dfrac13 < 1$, the series converges, with sum
+$$
+\frac{a}{1 - r} = \frac{4}{1 - \frac13} = \frac{4}{2/3} = 6.
+$$
+
+**Answer:** converges to $6$.
+
+---
+
+## Problem 8 (Section 9.3: Telescoping Sums)
+
+Find a closed form for $s_n$ for $\displaystyle\sum_{k=1}^{\infty} \frac{1}{k^{2} + 5k + 6}$, then determine whether the series converges. If it converges, find its sum.
+
+### Solution
+
+Factor: $k^2 + 5k + 6 = (k+2)(k+3)$. Partial fractions: $\dfrac{1}{(k+2)(k+3)} = \dfrac{A}{k+2} + \dfrac{B}{k+3}$, so $1 = A(k+3) + B(k+2)$.
+
+- $k = -2$: $1 = A$.
+- $k = -3$: $1 = -B$, so $B = -1$.
+
+So
+$$
+\frac{1}{k^{2} + 5k + 6} = \frac{1}{k+2} - \frac{1}{k+3}.
+$$
+Then
+$$
+\begin{aligned}
+s_n &= \sum_{k=1}^{n} \left( \frac{1}{k+2} - \frac{1}{k+3} \right)\\
+&= \left(\frac13 - \frac14\right) + \left(\frac14 - \frac15\right) + \left(\frac15 - \frac16\right) + \cdots + \left(\frac{1}{n+2} - \frac{1}{n+3}\right).
+\end{aligned}
+$$
+Everything cancels except the first and last terms:
+$$
+s_n = \frac13 - \frac{1}{n+3}.
+$$
+Then $\displaystyle\lim_{n\to+\infty} s_n = \frac13 - 0 = \frac13$.
+
+**Answer:** $s_n = \dfrac13 - \dfrac{1}{n+3}$; the series converges to $\dfrac13$.
+
+---
+
+## Problem 9 (Section 9.4: $p$-Series)
+
+Identify $p$ and determine whether each series converges:
+$$
+\text{(a)}\ \sum_{k=1}^{\infty} \frac{1}{\sqrt{k}} \qquad \text{(b)}\ \sum_{k=1}^{\infty} \frac{1}{k^{3}} \qquad \text{(c)}\ \sum_{k=1}^{\infty} k^{2}
+$$
+
+### Solution
+
+Recall: $\sum \dfrac{1}{k^p}$ converges if $p > 1$ and diverges if $p \le 1$.
+
+(a) $\dfrac{1}{\sqrt{k}} = \dfrac{1}{k^{1/2}}$, so $p = \dfrac12 \le 1$: **diverges**.
+
+(b) $\dfrac{1}{k^{3}}$ is already in $p$-series form, so $p = 3 > 1$: **converges**.
+
+(c) $k^{2} = \dfrac{1}{k^{-2}}$, so $p = -2 \le 1$: **diverges**. (Also, $k^2 \to +\infty \ne 0$, so the series diverges by the Divergence Test.)
+
+---
+
+## Problem 10 (Section 9.7: Taylor Polynomials)
+
+Find the first four Taylor polynomials for $f(x) = \sqrt{x}$ about $x = 4$.
+
+### Solution
+
+Write $f(x) = x^{1/2}$ and use the power rule:
+
+| $k$ | $f^{(k)}(x)$ | $f^{(k)}(4)$ |
+|:-:|:-:|:-:|
+| 0 | $x^{1/2}$ | $2$ |
+| 1 | $\tfrac12 x^{-1/2}$ | $\tfrac12 \cdot \tfrac12 = \tfrac14$ |
+| 2 | $-\tfrac14 x^{-3/2}$ | $-\tfrac14 \cdot \tfrac18 = -\tfrac{1}{32}$ |
+| 3 | $\tfrac38 x^{-5/2}$ | $\tfrac38 \cdot \tfrac{1}{32} = \tfrac{3}{256}$ |
+
+(Here $4^{1/2} = 2$, $4^{-3/2} = \tfrac18$, $4^{-5/2} = \tfrac{1}{32}$.)
+
+Substituting into $p_n(x) = \displaystyle\sum_{k=0}^{n} \frac{f^{(k)}(4)}{k!}(x-4)^k$:
+$$
+\begin{aligned}
+p_0(x) &= 2\\
+p_1(x) &= 2 + \tfrac14(x-4)\\
+p_2(x) &= 2 + \tfrac14(x-4) + \frac{-1/32}{2!}(x-4)^2 = 2 + \tfrac14(x-4) - \tfrac{1}{64}(x-4)^2\\
+p_3(x) &= 2 + \tfrac14(x-4) - \tfrac{1}{64}(x-4)^2 + \frac{3/256}{3!}(x-4)^3 = 2 + \tfrac14(x-4) - \tfrac{1}{64}(x-4)^2 + \tfrac{1}{512}(x-4)^3
+\end{aligned}
+$$

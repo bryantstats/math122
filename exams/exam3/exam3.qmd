@@ -1,5 +1,5 @@
 ---
-title: "MATH 122 — Calculus II · Exam 3: Sequences and Series"
+title-meta: "Exam 3"
 format:
   pdf:
     documentclass: article
@@ -12,31 +12,16 @@ format:
       - right=0.5in
     include-in-header:
       text: |
-        \usepackage{titling}
-        \setlength{\droptitle}{-2em}
-        \pretitle{\begin{center}\Large\bfseries}
-        \posttitle{\par\end{center}\vspace{-0.4em}}
-        \predate{}\postdate{}
-        \date{}
-        \makeatletter\let\ps@plain\ps@empty\makeatother
         \pagestyle{empty}
-        \usepackage{sectsty}
-        \sectionfont{\large}
-        \subsectionfont{\large}
-        \usepackage{titlesec}
-        \titlespacing*{\section}{0pt}{0.8em}{0.3em}
-        \titlespacing*{\subsection}{0pt}{0.8em}{0.3em}
-        \usepackage{enumitem}
-        \setlist{nosep}
+        \makeatletter
+        \renewcommand\section{\@startsection{section}{1}{\z@}{0.8em}{0.3em}{\normalfont\large\bfseries}}
+        \renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.8em}{0.3em}{\normalfont\large\bfseries}}
+        \makeatother
         \AtBeginDocument{\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}}
-  html:
-    embed-resources: true
-    toc: false
-    html-math-method: mathjax
 ---
 
 ```{=latex}
-\vspace{-2.5em}
+\begin{center}{\Large\bfseries MATH 122 --- Calculus II $\cdot$ Exam 3: Sequences and Series}\end{center}
 \begin{center}
 \begin{tabular}{@{}p{4.4in}p{2.9in}@{}}
 \textbf{Name:} \hrulefill & \textbf{Date:} \hrulefill \\
@@ -55,7 +40,7 @@ format:
 ## Part I: Limits of Sequences
 
 **1.** (10 points) Use L'Hôpital's Rule to determine whether the sequence converges. If it converges, find its limit.
-$$\left\{ \frac{\ln n}{\sqrt[3]{n}} \right\}_{n=1}^{+\infty}$$
+$$\left\{ \frac{\ln n}{n^2+n+1} \right\}_{n=1}^{+\infty}$$
 
 ```{=latex}
 \vfill
@@ -105,29 +90,32 @@ $$\left\{ \frac{n}{4^{n}} \right\}_{n=1}^{+\infty}$$
 ## Part III: Infinite Series
 
 **7.** (10 points) Determine whether the geometric series converges. If it converges, find its sum.
-$$\sum_{k=0}^{\infty} \frac{(-1)^{k}\, 4}{3^{k}} = 4 - \frac{4}{3} + \frac{4}{3^{2}} - \cdots + \frac{(-1)^{k}\,4}{3^{k}} + \cdots$$
+$$\sum_{k=0}^{\infty} \frac{4}{3^{k}} = 4 + \frac{4}{3} + \frac{4}{3^{2}} + \cdots + \frac{4}{3^{k}} + \cdots$$
 
 ```{=latex}
 \vfill
 ```
 
-**8.** (10 points) Determine whether the geometric series converges. If it converges, find its sum.
-$$\sum_{k=2}^{\infty} \frac{2^{k}}{3^{k-1}} = \frac{4}{3} + \frac{8}{9} + \frac{16}{27} + \cdots + \frac{2^{k}}{3^{k-1}} + \cdots$$
+**8.** (10 points) Find a closed form for the $n$th partial sum $s_n$, then determine whether the series converges. If it converges, find its sum.
+$$\sum_{k=1}^{\infty} \frac{1}{k^{2} + 5k + 6} = \frac{1}{12} + \frac{1}{20} + \frac{1}{30} + \cdots + \frac{1}{k^{2}+5k+6} + \cdots$$
 
 ```{=latex}
 \vfill
 \newpage
 ```
 
-**9.** (10 points) Find a closed form for the $n$th partial sum $s_n$, then determine whether the series converges. If it converges, find its sum.
-$$\sum_{k=1}^{\infty} \frac{1}{k^{2} + 5k + 6} = \frac{1}{12} + \frac{1}{20} + \frac{1}{30} + \cdots + \frac{1}{k^{2}+5k+6} + \cdots$$
+**9.** (10 points) Write each series as a $p$-series $\sum \dfrac{1}{k^{p}}$, identify $p$, and determine whether the series converges or diverges.
+
+(a) $\displaystyle\sum_{k=1}^{\infty} \frac{1}{\sqrt{k}}$ $\qquad$ (b) $\displaystyle\sum_{k=1}^{\infty} \frac{1}{k^{3}}$ $\qquad$ (c) $\displaystyle\sum_{k=1}^{\infty} k^2$
 
 ```{=latex}
 \vfill
+\newpage
 ```
 
-**10.** (10 points) Find a closed form for the $n$th partial sum $s_n$, then determine whether the series converges. If it converges, find its sum.
-$$\sum_{k=1}^{\infty} \frac{3}{k(k+3)} = \frac{3}{1\cdot 4} + \frac{3}{2\cdot 5} + \frac{3}{3\cdot 6} + \cdots + \frac{3}{k(k+3)} + \cdots$$
+## Part IV: Taylor Polynomials
+
+**10.** (10 points) Find the first four Taylor polynomials $p_0, p_1, p_2, p_3$ for $f(x) = \sqrt{x}$ about $x = 4$.
 
 ```{=latex}
 \vfill
