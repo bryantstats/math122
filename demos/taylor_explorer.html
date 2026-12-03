@@ -189,7 +189,7 @@ const PRESETS=[
   {t:'e^(−1/x²): wrong limit',d:'Converges for every x, yet to 0 instead of f.',s:{fn:'bump',a:0,x:1,n:10}}
 ];
 
-let st={fn:'geo',a:0,x:2,n:5},coefs=null,coefKey='',timer=null,showP=true,showZ=true,showX=true;
+let st={fn:'geo',a:0,x:2,n:1},coefs=null,coefKey='',timer=null,showP=true,showZ=true,showX=true;
 let vw=null,pm={l:38,r:10,t:10,b:26},drag=null;const V=()=>vw||F().view;
 const F=()=>FN[st.fn];
 const getC=()=>{const k=st.fn+'|'+st.a;if(k!==coefKey){coefs=F().c(st.a);coefKey=k}return coefs};
@@ -202,7 +202,7 @@ const nice=(span,cnt)=>{const raw=span/cnt,p=10**Math.floor(Math.log10(raw));for
 $('chips').innerHTML=Object.entries(FN).map(([k,f])=>`<button class="chip" data-fn="${k}">${f.name}</button>`).join('');
 $('presets').innerHTML=PRESETS.map((p,i)=>`<button class="preset" data-i="${i}"><b>${p.t}</b><span>${p.d}</span></button>`).join('');
 
-function setFn(fn){const f=FN[fn];st={fn,a:0,x:f.x0,n:5};vw=null;syncRanges();render()}
+function setFn(fn){const f=FN[fn];st={fn,a:0,x:f.x0,n:1};vw=null;syncRanges();render()}
 function syncRanges(){const [x0,x1]=F().view;for(const id of['a','x']){$(id).min=x0;$(id).max=x1}}
 function fixState(){const f=F();if(f.fixA)st.a=+f.fixA(st.a).toFixed(2);if(f.fixX)st.x=f.fixX(st.x)}
 
