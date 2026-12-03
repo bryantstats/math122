@@ -76,6 +76,13 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--poly);curso
 svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 @media(max-width:899px){.plotwrap{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;background:var(--bg);padding-bottom:6px}#plotfig{height:min(46vh,380px);min-height:280px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.main.fs{position:fixed;inset:0;z-index:50;margin:0;background:var(--bg);padding:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));height:100vh;height:100dvh;overflow:auto;grid-template-rows:minmax(0,1fr)}
+.main.fs:fullscreen{background:var(--bg)}
+.main.fs .plotwrap{display:flex;flex-direction:column;min-height:0}
+.main.fs #plotfig{flex:1;height:auto;min-height:280px}
+.main.fs .panel{overflow:auto;max-height:100%}
+@media(max-width:899px){.main.fs{grid-template-rows:none}.main.fs #plotfig{flex:none;height:62dvh}.main.fs .panel{max-height:none}}
+body.fs-on{overflow:hidden}
 </style>
 </head>
 <body>
@@ -86,7 +93,7 @@ svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:v
   <div class="chips" id="chips" role="group" aria-label="Function"></div>
   <p class="note" id="fnnote"></p>
 
-  <div class="main">
+  <div class="main" id="mainbox">
     <div class="plotwrap">
       <div class="legend">
         <span><i style="background:var(--ink)"></i><span id="lgf">f(x)</span></span>
@@ -94,7 +101,7 @@ svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:v
         <span><i style="background:var(--ctr);width:12px;height:12px;border-radius:50%"></i>center x₀ (where Pₙ touches f)</span>
         <span><i style="background:var(--zone);height:12px;border:1px solid var(--zink)"></i>converges (|x − x₀| &lt; R)</span>
       </div>
-      <div class="zoombar"><button class="zb" id="zout" aria-label="Zoom out">−</button><button class="zb" id="zin" aria-label="Zoom in on the test point">+</button><button class="zb wide" id="zfit">Fit</button><span class="num" id="zlv">×1</span><span class="hint">Scroll on the graph to zoom at the cursor · Shift + drag to pan</span></div>
+      <div class="zoombar"><button class="zb" id="zout" aria-label="Zoom out">−</button><button class="zb" id="zin" aria-label="Zoom in on the test point">+</button><button class="zb wide" id="zfit">Fit</button><button class="zb wide" id="zfs" aria-pressed="false" title="Full screen (F)">⛶ Full screen</button><span class="num" id="zlv">×1</span><span class="hint">Scroll on the graph to zoom at the cursor · Shift + drag to pan</span></div>
       <div class="fig" id="plotfig"><svg id="plot" aria-label="Graph of f and its Taylor polynomial"></svg></div>
     </div>
 
@@ -147,6 +154,8 @@ const sexp=g=>{const e=arr(()=>0);e[0]=Math.exp(g[0]);for(let n=1;n<=N;n++){let 
 const rungeC=a=>{const r=Math.hypot(a,1),ph=Math.atan2(1,a);return arr(k=>(k%2?-1:1)*Math.sin((k+1)*ph)/r**(k+1))};
 const HP=Math.PI/2;
 const tanR=a=>{const d=(((a-HP)%Math.PI)+Math.PI)%Math.PI;return Math.min(d,Math.PI-d)};
+const polyF=b=>x=>b.reduceRight((s,v)=>s*x+v,0);
+const polyC=b=>a=>arr(k=>{let s=0;for(let j=k;j<b.length;j++){let c=1;for(let i=0;i<k;i++)c=c*(j-i)/(i+1);s+=b[j]*c*a**(j-k)}return s});
 const binomC=(al,a)=>{let b=1;return arr(k=>{if(k)b*=(al-k+1)/k;return b*(1+a)**(al-k)})};
 
 const FN={
@@ -175,10 +184,17 @@ const FN={
     fixA:a=>{if(tanR(a)>=0.1)return a;const p=HP+Math.round((a-HP)/Math.PI)*Math.PI;return a<p?p-0.1:p+0.1},
     note:'R is the distance from x₀ to the nearest pole π/2 + kπ. At x₀ = 0: x + x³/3 + 2x⁵/15 + ⋯, no simple pattern for the coefficients.'},
   bump:{name:'e^(−1/x²)',f:x=>x===0?0:Math.exp(-1/(x*x)),c:a=>{if(Math.abs(a)<1e-9)return arr(()=>0);const xs=arr(k=>k===0?a:k===1?1:0);return sexp(sdiv(arr(k=>k?0:-1),smul(xs,xs)))},R:a=>Math.abs(a)<1e-9?Infinity:Math.abs(a),sing:[0],view:[-3,3,-0.5,1.4],x0:1,
-    note:'Every derivative at 0 is 0, so at x₀ = 0 the series is identically 0: it converges everywhere, to the wrong function.'}
+    note:'Every derivative at 0 is 0, so at x₀ = 0 the series is identically 0: it converges everywhere, to the wrong function.'},
+  cubic:{name:'x³ − 3x',f:polyF([0,-3,0,1]),c:polyC([0,-3,0,1]),R:()=>Infinity,sing:[],view:[-3,3,-5,5],x0:2,
+    note:'A polynomial is its own Taylor series. For n ≥ 3, Pₙ = f exactly at every x and every center x₀; all higher coefficients are 0.'},
+  quartic:{name:'x⁴ − 5x² + 4',f:polyF([4,0,-5,0,1]),c:polyC([4,0,-5,0,1]),R:()=>Infinity,sing:[],view:[-3,3,-4,10],x0:1.5,
+    note:'Degree 4, roots at ±1 and ±2. Move x₀: the coefficients change (it is the same polynomial rewritten in powers of x − x₀), but P₄ = f always.'},
+  quintic:{name:'x⁵ − 5x³ + 4x',f:polyF([0,4,0,-5,0,1]),c:polyC([0,4,0,-5,0,1]),R:()=>Infinity,sing:[],view:[-2.6,2.6,-6,6],x0:1.8,
+    note:'Degree 5, odd, so only odd powers appear at x₀ = 0. The error is exactly 0 from n = 5 on.'}
 };
 
 const PRESETS=[
+  {t:'A polynomial is its own series',d:'x⁴ − 5x² + 4: at n = 4 the error drops to 0.',s:{fn:'quartic',a:1,x:2.5,n:2}},
   {t:'eˣ: wider with degree',d:'Play the degree and watch the red curve hug f farther out.',s:{fn:'exp',a:0,x:3,n:3}},
   {t:'1/(1−x) at x = 2',d:'Outside R = 1. Error doubles with every term.',s:{fn:'geo',a:0,x:2,n:5}},
   {t:'Same point, center x₀ = 2',d:'Move the center past the singularity and it converges.',s:{fn:'geo',a:2,x:2.5,n:3}},
@@ -327,6 +343,19 @@ plot.addEventListener('pointerdown',e=>{plot.setPointerCapture(e.pointerId);if(e
 plot.addEventListener('pointermove',e=>{if(!e.buttons)return;if(!drag){setX(e);return}const r=plot.getBoundingClientRect(),[xa,xb,ya,yb]=drag.v,dx=(e.clientX-drag.x)/(r.width-pm.l-pm.r)*(xb-xa),dy=(e.clientY-drag.y)/(r.height-pm.t-pm.b)*(yb-ya);vw=[xa-dx,xb-dx,ya+dy,yb+dy];render()});
 const endDrag=()=>{drag=null;plot.style.cursor=''};
 plot.addEventListener('pointerup',endDrag);plot.addEventListener('pointercancel',endDrag);
+
+const box=$('mainbox'),fsBtn=$('zfs');
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function setFs(on){box.classList.toggle('fs',on);document.body.classList.toggle('fs-on',on);fsBtn.textContent=on?'✕ Exit full screen':'⛶ Full screen';fsBtn.setAttribute('aria-pressed',on);render()}
+function toggleFs(){
+  const on=!box.classList.contains('fs');
+  if(on){setFs(true);const req=box.requestFullscreen||box.webkitRequestFullscreen;if(req){try{const p=req.call(box);if(p&&p.catch)p.catch(()=>{})}catch(_){}}}
+  else{if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}setFs(false)}
+}
+fsBtn.addEventListener('click',toggleFs);
+const onFsChange=()=>{if(!fsEl()&&box.classList.contains('fs'))setFs(false)};
+document.addEventListener('fullscreenchange',onFsChange);document.addEventListener('webkitfullscreenchange',onFsChange);
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')&&e.target.type!=='range')return;if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='f'||e.key==='F'){e.preventDefault();toggleFs()}else if(e.key==='Escape'&&box.classList.contains('fs')&&!fsEl())setFs(false)});
 
 const ro=new ResizeObserver(()=>render());ro.observe($('plotfig'));ro.observe($('errfig'));
 syncRanges();render();
