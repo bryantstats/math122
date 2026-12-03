@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{parskip}
+\definecolor{ex}{RGB}{176,32,32}
+\definecolor{pr}{RGB}{30,90,160}
+\newcommand{\practice}[2]{\par\bigskip\noindent{\color{pr}\large$\blacktriangleright$\ \textbf{\textsf{Practice #1}}}\quad #2\par}
+\newcommand{\step}[2]{\par\medskip\noindent{\color{pr}\textbf{Step #1.}}\ \textbf{#2}\par}
+\newcommand{\pt}[1]{\par\smallskip\noindent\textbf{(#1)}\ }
+\newcommand{\qedtri}{\hfill{\color{pr}$\blacktriangleleft$}}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Approximating with Taylor and Maclaurin Polynomials}\\[4pt]
+{\large Solutions to the practice problems}
+\end{center}
+
+\noindent Recall the \textbf{Remainder Estimation Theorem}: if $|f^{(n+1)}(t)|\le M$ for all $t$ between $x_0$ and $x$, then
+\[
+|R_n(x)| \le \frac{M}{(n+1)!}\,|x-x_0|^{n+1},
+\]
+with tolerance $0.005$ for two decimal places and $0.00005$ for four decimal places.
+
+%=================================================
+\practice{1}{Use a Taylor polynomial for $\sqrt[3]{x}$ to approximate $\sqrt[3]{8.5}$ to
+(a) two decimal-place accuracy; (b) four decimal-place accuracy.}
+
+\step{1}{Set up.}
+$f(x)=\sqrt[3]{x}=x^{1/3}$ and $x=8.5$. The nearest point where the cube root is known exactly is $x_0=8$, since $\sqrt[3]{8}=2$. The interval is $[8,\,8.5]$ and $|x-x_0|=0.5$.
+
+\step{2}{Derivatives.}
+Use the power rule repeatedly. Powers of $8$: $8^{1/3}=2$, so $8^{-2/3}=\tfrac14$, $8^{-5/3}=\tfrac1{32}$, $8^{-8/3}=\tfrac1{256}$, $8^{-11/3}=\tfrac1{2048}$.
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{c|c|c|c|c}
+$k$ & $f^{(k)}(x)$ & $f^{(k)}(8)$ & $\dfrac{f^{(k)}(8)}{k!}$ & term $\dfrac{f^{(k)}(8)}{k!}(0.5)^k$ \\\hline
+0 & $x^{1/3}$ & $2$ & $2$ & $2$ \\
+1 & $\tfrac13 x^{-2/3}$ & $\tfrac1{12}$ & $\tfrac1{12}$ & $0.0416667$ \\
+2 & $-\tfrac29 x^{-5/3}$ & $-\tfrac1{144}$ & $-\tfrac1{288}$ & $-0.0008681$ \\
+3 & $\tfrac{10}{27} x^{-8/3}$ & $\tfrac{5}{3456}$ & $\tfrac{5}{20736}$ & $0.0000301$ \\
+4 & $-\tfrac{80}{81} x^{-11/3}$ & $-\tfrac{5}{10368}$ & $-\tfrac{5}{248832}$ & $-0.0000013$
+\end{tabular}
+\end{center}
+(For example, $f''(8)=-\tfrac29\cdot\tfrac1{32}=-\tfrac1{144}$.) Thus
+\[
+P_n(x)=2+\frac1{12}(x-8)-\frac1{288}(x-8)^2+\frac{5}{20736}(x-8)^3-\cdots
+\]
+
+\step{3}{Find $M$.}
+Each $|f^{(n+1)}(t)|$ is a positive constant times a negative power of $t$, so it is \emph{decreasing} on $[8,\,8.5]$. Its maximum is at the left endpoint:
+\[
+M=|f^{(n+1)}(8)|.
+\]
+
+\step{4}{Remainder bound.}
+\[
+|R_n(8.5)| \le \frac{|f^{(n+1)}(8)|}{(n+1)!}\,(0.5)^{n+1},
+\]
+which is exactly the size of the next term in the table.
+
+\step{5}{Table.}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{c|c|c}
+$k$ & term & bound (when $k=n+1$) \\\hline
+0 & $2$ & -- \\
+1 & $0.0416667$ & $0.0416667$ \\
+2 & $-0.0008681$ & $0.0008681$ \\
+3 & $0.0000301$ & $0.0000301$ \\
+4 & $-0.0000013$ & $0.0000013$
+\end{tabular}
+\end{center}
+\pt{a} Tolerance $0.005$: the bound for $k=1$ is $0.0416667$ (too large); for $k=2$ it is $0.0008681$. So $n+1=2$, i.e.\ $\boldsymbol{n=1}$.
+
+\pt{b} Tolerance $0.00005$: the bound for $k=2$ is $0.0008681$ (too large); for $k=3$ it is $0.0000301$. So $n+1=3$, i.e.\ $\boldsymbol{n=2}$.
+
+\step{6}{Compute.}
+\pt{a} $n=1$:
+\[
+\sqrt[3]{8.5}\approx 2+\frac1{12}(0.5)=2+0.0416667=2.0416667\approx 2.04 .
+\]
+\pt{b} $n=2$:
+\[
+\sqrt[3]{8.5}\approx 2+0.0416667-0.0008681=2.0407986\approx 2.0408 .
+\]
+
+\step{7}{Check.}
+A calculator gives $\sqrt[3]{8.5}\approx 2.0408276$, which rounds to $2.04$ and $2.0408$, in agreement with (a) and (b). The actual errors are about $0.00084$ in (a) and $0.000029$ in (b), both within their tolerances. \qedtri
+
+%=================================================
+\newpage
+\practice{2}{Use a Maclaurin polynomial for $\sin x$ to approximate $\sin 1$ to
+(a) two decimal-place accuracy; (b) four decimal-place accuracy.}
+
+\step{1}{Set up.}
+$f(x)=\sin x$, $x=1$, $x_0=0$ (a Maclaurin polynomial), and the interval is $[0,1]$. Here $1$ is in radians.
+
+\step{2}{Derivatives.}
+The derivatives of $\sin x$ repeat in a cycle of four: $\sin x,\ \cos x,\ -\sin x,\ -\cos x,\ \sin x,\dots$
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{c|c|c|c|c}
+$k$ & $f^{(k)}(x)$ & $f^{(k)}(0)$ & term $\dfrac{f^{(k)}(0)}{k!}(1)^k$ & bound $\dfrac{1}{k!}$ (when $k=n+1$) \\\hline
+0 & $\sin x$ & $0$ & $0$ & -- \\
+1 & $\cos x$ & $1$ & $1$ & $1$ \\
+2 & $-\sin x$ & $0$ & $0$ & $0.5$ \\
+3 & $-\cos x$ & $-1$ & $-\tfrac16=-0.1666667$ & $0.1666667$ \\
+4 & $\sin x$ & $0$ & $0$ & $0.0416667$ \\
+5 & $\cos x$ & $1$ & $\tfrac1{120}=0.0083333$ & $0.0083333$ \\
+6 & $-\sin x$ & $0$ & $0$ & $0.0013889$ \\
+7 & $-\cos x$ & $-1$ & $-\tfrac1{5040}=-0.0001984$ & $0.0001984$ \\
+8 & $\sin x$ & $0$ & $0$ & $0.0000248$
+\end{tabular}
+\end{center}
+Thus
+\[
+P_n(x)=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\cdots
+\]
+
+\step{3}{Find $M$.}
+Every derivative of $\sin x$ is $\pm\sin t$ or $\pm\cos t$, and $|\sin t|\le 1$, $|\cos t|\le 1$ for all $t$. So
+\[
+M=1.
+\]
+
+\step{4}{Remainder bound.}
+With $|x-x_0|=|1-0|=1$,
+\[
+|R_n(1)| \le \frac{1}{(n+1)!}\,(1)^{n+1}=\frac{1}{(n+1)!}.
+\]
+
+\step{5}{Table.}
+Use the last column of the table above.
+
+\pt{a} Tolerance $0.005$: $\dfrac{1}{(n+1)!}\le 0.005$, i.e.\ $(n+1)!\ge 200$. The bound for $k=5$ is $0.0083333$ (too large); for $k=6$ it is $0.0013889$. So $n+1=6$, i.e.\ $\boldsymbol{n=5}$.
+
+\pt{b} Tolerance $0.00005$: $\dfrac{1}{(n+1)!}\le 0.00005$, i.e.\ $(n+1)!\ge 20{,}000$. The bound for $k=7$ is $0.0001984$ (too large); for $k=8$ it is $0.0000248$. So $n+1=8$, i.e.\ $\boldsymbol{n=7}$.
+
+\step{6}{Compute.}
+\pt{a} $n=5$:
+\[
+\sin 1\approx 1-\frac1{3!}+\frac1{5!}=1-0.1666667+0.0083333=0.8416667\approx 0.84 .
+\]
+\pt{b} $n=7$:
+\[
+\sin 1\approx 1-\frac1{3!}+\frac1{5!}-\frac1{7!}=0.8416667-0.0001984=0.8414683\approx 0.8415 .
+\]
+
+\step{7}{Check.}
+A calculator (in radian mode) gives $\sin 1\approx 0.8414710$, which rounds to $0.84$ and $0.8415$, in agreement with (a) and (b). \qedtri
+
+\textit{Remark.} Because the even-degree coefficients are $0$, we have $P_5=P_6$ and $P_7=P_8$. So the error of $P_5$ is also at most $\tfrac1{7!}\approx 0.0002$, and the error of $P_7$ is at most $\tfrac1{9!}\approx 0.0000028$: the approximations are even better than the tolerance requires.
+
+\end{document}
