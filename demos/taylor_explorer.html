@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taylor Polynomial Explorer | Math 122</title>
+<meta name="description" content="Interactive demo: how Taylor polynomials approximate a function, the radius of convergence, and error versus degree.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#111418;--mute:#5b646c;--grid:#eef1f3;--axis:#aeb6bd;--poly:#e0412b;--zone:#d6f5e1;--zink:#17703f;--panel:#f4f6f7;--line:#dfe3e6;--ctr:#3346f0}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1214;--ink:#eef1f3;--mute:#9ba5ae;--grid:#1b2024;--axis:#414a51;--poly:#ff6a4d;--zone:#12301f;--zink:#72e2a3;--panel:#161a1e;--line:#2a3036;--ctr:#8b9bff}}
+.foot{color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin-top:8px;padding-top:14px}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.num{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(32px,4vw,46px);line-height:1.05;margin:0 0 8px}
+h2{font-size:22px;line-height:1.15;margin:0 0 6px}
+.lede{color:var(--mute);margin:0 0 18px;max-width:64ch}
+.m{font-family:"Source Serif 4",Georgia,serif;font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 16px "Space Grotesk",Inter,sans-serif;padding:9px 14px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{color:var(--mute);margin:12px 0 0;font-size:15px}
+.main{display:grid;gap:20px;margin-top:20px}
+@media(min-width:900px){.main{grid-template-columns:minmax(0,1fr) 340px}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-bottom:8px}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.toggle{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:15px;cursor:pointer;margin-top:4px}
+.toggle input{width:20px;height:20px;margin:0;accent-color:var(--poly);cursor:pointer}
+.toggle i{display:inline-block;width:22px;height:3px;border-radius:2px;background:var(--poly)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#plotfig{height:clamp(360px,62vh,600px);border:1px solid var(--line);border-radius:10px;cursor:crosshair}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.read div{font-size:13px;color:var(--mute)}
+.read b{display:block;font:700 clamp(18px,2vw,22px) "Space Grotesk",sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.read .p b{color:var(--poly)}
+.ctl{margin:14px 0}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px}
+.ctl output{font:700 16px "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--poly);cursor:pointer}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid var(--poly);outline-offset:2px}
+.verdict{margin:14px 0 0;padding:12px 14px;border-radius:8px;background:var(--zone);color:var(--ink);font-size:15px}
+.verdict.out{background:color-mix(in srgb,var(--poly) 16%,var(--bg))}
+.facts{font-size:14px;color:var(--mute);margin-top:10px;font-variant-numeric:tabular-nums}
+.lower{display:grid;gap:24px}
+@media(min-width:900px){.lower{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+#errfig{min-height:280px}
+.formula{font-size:18px;line-height:1.9;overflow-wrap:anywhere;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.formula .c{font-variant-numeric:tabular-nums}
+.presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin-top:12px}
+.preset{text-align:left;font:inherit;font-size:15px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
+.preset:hover{border-color:var(--ink)}
+.preset b{display:block;font-family:"Space Grotesk",sans-serif}
+.preset span{color:var(--mute);font-size:14px}
+#a{accent-color:var(--ctr)}
+#oa{color:var(--ctr)}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{from{transform:scale(.8);opacity:.7}to{transform:scale(2.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:0}}
+svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+@media(max-width:899px){.plotwrap{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;background:var(--bg);padding-bottom:6px}#plotfig{height:min(46vh,380px);min-height:280px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+  <h1>Taylor polynomial explorer</h1>
+  <p class="lede">Pick a function, raise the degree, move the center <span class="m">x</span>₀, and drag on the graph to move the test point <span class="m">x</span>. The green band is where the series converges: |<span class="m">x</span> − <span class="m">x</span>₀| &lt; <span class="m">R</span>.</p>
+  <div class="chips" id="chips" role="group" aria-label="Function"></div>
+  <p class="note" id="fnnote"></p>
+
+  <div class="main">
+    <div class="plotwrap">
+      <div class="legend">
+        <span><i style="background:var(--ink)"></i><span id="lgf">f(x)</span></span>
+        <span><i style="background:var(--poly)"></i>P<sub id="lgn">n</sub>(x)</span>
+        <span><i style="background:var(--ctr);width:12px;height:12px;border-radius:50%"></i>center x₀ (where Pₙ touches f)</span>
+        <span><i style="background:var(--zone);height:12px;border:1px solid var(--zink)"></i>converges (|x − x₀| &lt; R)</span>
+      </div>
+      <div class="fig" id="plotfig"><svg id="plot" aria-label="Graph of f and its Taylor polynomial"></svg></div>
+    </div>
+
+    <div class="panel">
+      <div class="read">
+        <div>f(x)<b class="num" id="rf">–</b></div>
+        <div class="p">P<sub>n</sub>(x)<b class="num" id="rp">–</b></div>
+        <div>|error|<b class="num" id="re">–</b></div>
+      </div>
+      <div class="ctl"><label for="n">Degree n <output id="on"></output></label><input type="range" id="n" min="0" max="30" step="1"></div>
+      <div class="ctl"><label for="a">Center x₀ <output id="oa"></output></label><input type="range" id="a" step="0.05"></div>
+      <div class="ctl"><label for="x">Test point x <output id="ox"></output></label><input type="range" id="x" step="0.01"></div>
+      <label class="toggle" for="showp"><input type="checkbox" id="showp" checked><i></i>Show P<sub>n</sub>(x) on the graph</label>
+      <label class="toggle" for="showz"><input type="checkbox" id="showz" checked style="accent-color:var(--zink)"><i style="background:var(--zone);height:12px;border:1px solid var(--zink)"></i>Show the convergence interval</label>
+      <div class="btns"><button class="btn" id="play">Play degree 0 → 30</button><button class="btn ghost" id="reset">Reset</button></div>
+      <p class="verdict" id="verdict"></p>
+      <div class="facts" id="facts"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap lower">
+  <div>
+    <h2 id="errh">Error at the test point x as the degree grows</h2>
+    <p class="note" style="margin:0 0 8px">Log scale. Each dot is |f(x) − P<sub>n</sub>(x)| for one degree; the red dot is the current n.</p>
+    <div class="fig" id="errfig"><svg id="err" aria-label="Error versus degree"></svg></div>
+  </div>
+  <div>
+    <h2>The polynomial right now</h2>
+    <p class="note" style="margin:0 0 8px">P<sub>n</sub>(x) = Σ f<sup>(k)</sup>(x₀)/k! · (x − x₀)<sup>k</sup>, k = 0…n</p>
+    <div class="formula" id="formula"></div>
+    <h2 style="margin-top:22px">Try these</h2>
+    <div class="presets" id="presets"></div>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap foot">Math 122 · Taylor polynomials. Drag on the graph to move the test point x; the presets below the error chart reproduce the examples from class.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const N=30;
+const fact=[1];for(let i=1;i<=N+1;i++)fact[i]=fact[i-1]*i;
+const arr=f=>Array.from({length:N+1},(_,k)=>f(k));
+const smul=(p,q)=>{const r=arr(()=>0);for(let i=0;i<=N;i++){if(!p[i])continue;for(let j=0;i+j<=N;j++)r[i+j]+=p[i]*q[j]}return r};
+const sdiv=(p,q)=>{const r=arr(()=>0);for(let n=0;n<=N;n++){let s=p[n];for(let k=1;k<=n;k++)s-=q[k]*r[n-k];r[n]=s/q[0]}return r};
+const sexp=g=>{const e=arr(()=>0);e[0]=Math.exp(g[0]);for(let n=1;n<=N;n++){let s=0;for(let k=1;k<=n;k++)s+=k*g[k]*e[n-k];e[n]=s/n}return e};
+
+const rungeC=a=>{const r=Math.hypot(a,1),ph=Math.atan2(1,a);return arr(k=>(k%2?-1:1)*Math.sin((k+1)*ph)/r**(k+1))};
+const HP=Math.PI/2;
+const tanR=a=>{const d=(((a-HP)%Math.PI)+Math.PI)%Math.PI;return Math.min(d,Math.PI-d)};
+const binomC=(al,a)=>{let b=1;return arr(k=>{if(k)b*=(al-k+1)/k;return b*(1+a)**(al-k)})};
+
+const FN={
+  exp:{name:'eˣ',f:Math.exp,c:a=>arr(k=>Math.exp(a)/fact[k]),R:()=>Infinity,sing:[],view:[-4,4,-2,12],x0:2.5,
+    note:'Converges for every x (R = ∞). Higher degree keeps widening the region where Pₙ is accurate.'},
+  sin:{name:'sin x',f:Math.sin,c:a=>arr(k=>Math.sin(a+k*Math.PI/2)/fact[k]),R:()=>Infinity,sing:[],view:[-10,10,-2.5,2.5],x0:6,
+    note:'R = ∞. Far from the center the terms first grow before k! wins, so you need many terms there.'},
+  cos:{name:'cos x',f:Math.cos,c:a=>arr(k=>Math.cos(a+k*Math.PI/2)/fact[k]),R:()=>Infinity,sing:[],view:[-10,10,-2.5,2.5],x0:6,
+    note:'R = ∞. Only even powers appear when x₀ = 0.'},
+  gauss:{name:'e^(−x²)',f:x=>Math.exp(-x*x),c:a=>sexp(arr(k=>k===0?-a*a:k===1?-2*a:k===2?-1:0)),R:()=>Infinity,sing:[],view:[-3,3,-0.5,1.5],x0:2,
+    note:'R = ∞. At x₀ = 0: 1 − x² + x⁴/2! − x⁶/3! + ⋯. It has no elementary antiderivative, so integrating this series term by term is how ∫e^(−x²) dx is computed.'},
+  ln:{name:'ln(1+x)',f:x=>x>-1?Math.log1p(x):NaN,c:a=>arr(k=>k?(k%2?1:-1)/(k*(1+a)**k):Math.log1p(a)),R:a=>1+a,sing:[-1],view:[-1.5,4,-4,3],x0:1.5,
+    fixA:a=>Math.max(a,-0.95),fixX:x=>Math.max(x,-0.99),
+    note:'Singular at x = −1, so R = 1 + x₀. Past the band, adding terms makes things worse.'},
+  geo:{name:'1/(1−x)',f:x=>1/(1-x),c:a=>arr(k=>1/(1-a)**(k+1)),R:a=>Math.abs(1-a),sing:[1],view:[-3,4,-6,6],x0:2,
+    fixA:a=>Math.abs(a-1)<0.1?(a<1?0.9:1.1):a,
+    note:'Pₙ = 1 + x + … + xⁿ at x₀ = 0. Error is exactly xⁿ⁺¹/(1−x): it vanishes for |x| < 1 and explodes for x > 1.'},
+  sqrt:{name:'√(1+x)',f:x=>x>=-1?Math.sqrt(1+x):NaN,c:a=>binomC(0.5,a),R:a=>1+a,sing:[-1],view:[-1.5,4,-1,3],x0:2,
+    fixA:a=>Math.max(a,-0.95),fixX:x=>Math.max(x,-1),
+    note:'Binomial series: at x₀ = 0, √(1+x) = 1 + x/2 − x²/8 + x³/16 − ⋯. R = 1 + x₀ (distance to x = −1). At x₀ = 0 it still converges at both edges x = ±1.'},
+  runge:{name:'1/(1+x²)',f:x=>1/(1+x*x),c:rungeC,R:a=>Math.hypot(a,1),sing:[],view:[-4,4,-1,2],x0:1.5,
+    note:'Smooth on the whole real line, yet R = √(x₀² + 1): the series is stopped by the complex singularities x = ±i.'},
+  atan:{name:'arctan x',f:Math.atan,c:a=>{const r=rungeC(a);return arr(k=>k?r[k-1]/k:Math.atan(a))},R:a=>Math.hypot(a,1),sing:[],view:[-4,4,-2.2,2.2],x0:1,
+    note:'Integrate 1/(1+x²) term by term: x − x³/3 + x⁵/5 − ⋯. Same R = √(x₀² + 1). At x = 1 (the edge) it converges, very slowly, to π/4.'},
+  tan:{name:'tan x',f:Math.tan,c:a=>sdiv(arr(k=>Math.sin(a+k*HP)/fact[k]),arr(k=>Math.cos(a+k*HP)/fact[k])),R:tanR,sing:[-3*HP,-HP,HP,3*HP],view:[-4.5,4.5,-5,5],x0:1.2,
+    fixA:a=>{if(tanR(a)>=0.1)return a;const p=HP+Math.round((a-HP)/Math.PI)*Math.PI;return a<p?p-0.1:p+0.1},
+    note:'R is the distance from x₀ to the nearest pole π/2 + kπ. At x₀ = 0: x + x³/3 + 2x⁵/15 + ⋯, no simple pattern for the coefficients.'},
+  bump:{name:'e^(−1/x²)',f:x=>x===0?0:Math.exp(-1/(x*x)),c:a=>{if(Math.abs(a)<1e-9)return arr(()=>0);const xs=arr(k=>k===0?a:k===1?1:0);return sexp(sdiv(arr(k=>k?0:-1),smul(xs,xs)))},R:a=>Math.abs(a)<1e-9?Infinity:Math.abs(a),sing:[0],view:[-3,3,-0.5,1.4],x0:1,
+    note:'Every derivative at 0 is 0, so at x₀ = 0 the series is identically 0: it converges everywhere, to the wrong function.'}
+};
+
+const PRESETS=[
+  {t:'eˣ: wider with degree',d:'Play the degree and watch the red curve hug f farther out.',s:{fn:'exp',a:0,x:3,n:3}},
+  {t:'1/(1−x) at x = 2',d:'Outside R = 1. Error doubles with every term.',s:{fn:'geo',a:0,x:2,n:5}},
+  {t:'Same point, center x₀ = 2',d:'Move the center past the singularity and it converges.',s:{fn:'geo',a:2,x:2.5,n:3}},
+  {t:'Near the edge, x = 0.9',d:'Inside, but slow: about 87 terms for 10⁻³.',s:{fn:'geo',a:0,x:0.9,n:10}},
+  {t:'1/(1+x²) has hidden walls',d:'No real singularity, but R = 1 at x₀ = 0.',s:{fn:'runge',a:0,x:1.5,n:10}},
+  {t:'arctan x at x = 1',d:'On the edge: 1 − 1/3 + 1/5 − ⋯ creeps toward π/4.',s:{fn:'atan',a:0,x:1,n:10}},
+  {t:'tan x: poles at ±π/2',d:'R = π/2 ≈ 1.57 at x₀ = 0. Compare x = 1.2 with x = 1.8.',s:{fn:'tan',a:0,x:1.2,n:9}},
+  {t:'e^(−1/x²): wrong limit',d:'Converges for every x, yet to 0 instead of f.',s:{fn:'bump',a:0,x:1,n:10}}
+];
+
+let st={fn:'geo',a:0,x:2,n:5},coefs=null,coefKey='',timer=null,showP=true,showZ=true;
+const F=()=>FN[st.fn];
+const getC=()=>{const k=st.fn+'|'+st.a;if(k!==coefKey){coefs=F().c(st.a);coefKey=k}return coefs};
+const P=(x,n)=>{const c=getC(),h=x-st.a;let s=0;for(let k=n;k>=0;k--)s=s*h+c[k];return s};
+const fmt=(v,p=6)=>{if(v===null||!isFinite(v))return isNaN(v)?'undefined':(v>0?'∞':'−∞');const a=Math.abs(v);if(a===0)return '0';if(a>=1e5||a<1e-4)return v.toExponential(2).replace('e','×10^').replace(/\^\+?(-?\d+)/,(m,e)=>sup(e));return (+v.toPrecision(p)).toString().replace('-','−')};
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const sup=s=>String(s).split('').map(ch=>SUP[ch]||ch).join('');
+const nice=(span,cnt)=>{const raw=span/cnt,p=10**Math.floor(Math.log10(raw));for(const m of[1,2,5,10])if(m*p>=raw)return m*p};
+
+$('chips').innerHTML=Object.entries(FN).map(([k,f])=>`<button class="chip" data-fn="${k}">${f.name}</button>`).join('');
+$('presets').innerHTML=PRESETS.map((p,i)=>`<button class="preset" data-i="${i}"><b>${p.t}</b><span>${p.d}</span></button>`).join('');
+
+function setFn(fn){const f=FN[fn];st={fn,a:0,x:f.x0,n:5};syncRanges();render()}
+function syncRanges(){const [x0,x1]=F().view;for(const id of['a','x']){$(id).min=x0;$(id).max=x1}}
+function fixState(){const f=F();if(f.fixA)st.a=+f.fixA(st.a).toFixed(2);if(f.fixX)st.x=f.fixX(st.x)}
+
+function drawPlot(){
+  const s=$('plot'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const f=F(),[xa,xb,ya,yb]=f.view,m={l:38,r:10,t:10,b:26};
+  const X=x=>m.l+(x-xa)/(xb-xa)*(W-m.l-m.r),Y=y=>m.t+(yb-y)/(yb-ya)*(H-m.t-m.b);
+  let g='';
+  const sx=nice(xb-xa,W<520?5:9),sy=nice(yb-ya,H<340?4:7);
+  for(let v=Math.ceil(xa/sx)*sx;v<=xb+1e-9;v+=sx){const px=X(v);g+=`<line x1="${px}" x2="${px}" y1="${m.t}" y2="${H-m.b}" stroke="var(--grid)"/><text x="${px}" y="${H-8}" text-anchor="middle">${fmt(+v.toFixed(6))}</text>`}
+  for(let v=Math.ceil(ya/sy)*sy;v<=yb+1e-9;v+=sy){const py=Y(v);g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${py}" y2="${py}" stroke="var(--grid)"/><text x="${m.l-6}" y="${py+4}" text-anchor="end">${fmt(+v.toFixed(6))}</text>`}
+  const R=f.R(st.a),zl=Math.max(xa,st.a-R),zr=Math.min(xb,st.a+R);
+  let zone=zr>zl?`<rect x="${X(zl)}" y="${m.t}" width="${X(zr)-X(zl)}" height="${H-m.t-m.b}" fill="var(--zone)"/>`:'';
+  if(isFinite(R)){for(const e of[st.a-R,st.a+R])if(e>xa&&e<xb)zone+=`<line x1="${X(e)}" x2="${X(e)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--zink)" stroke-width="1.5"/>`}
+  const axes=`${ya<0&&yb>0?`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--axis)"/>`:''}${xa<0&&xb>0?`<line x1="${X(0)}" x2="${X(0)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--axis)"/>`:''}`;
+  const span=yb-ya,lo=ya-span*3,hi=yb+span*3,steps=Math.max(300,Math.round(W*1.5));
+  const path=(fn,sing)=>{let d='',pen=false,px=null;for(let i=0;i<=steps;i++){const x=xa+(xb-xa)*i/steps;const y=fn(x);if(px!==null&&sing.some(s=>px<s&&x>=s))pen=false;px=x;if(!isFinite(y)){pen=false;continue}const yy=Math.max(lo,Math.min(hi,y));d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(yy).toFixed(1);pen=true}return d};
+  let sg='';for(const s0 of f.sing)if(s0>xa&&s0<xb)sg+=`<line x1="${X(s0)}" x2="${X(s0)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink)" stroke-dasharray="2 4" opacity=".55"/><text x="${X(s0)+5}" y="${m.t+44}">singular x = ${fmt(s0)}</text>`;
+  const fx=f.f(st.x),px0=P(st.x,st.n),cx=X(st.x);
+  const cl=v=>Y(Math.max(ya-span*.02,Math.min(yb+span*.02,v)));
+  let probe=`<line x1="${cx}" x2="${cx}" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink)" stroke-width="1" opacity=".35"/>`;
+  if(showP&&isFinite(fx)&&isFinite(px0))probe+=`<line x1="${cx}" x2="${cx}" y1="${cl(fx)}" y2="${cl(px0)}" stroke="var(--poly)" stroke-width="3" stroke-dasharray="4 3"/>`;
+  if(isFinite(fx)&&fx>=ya&&fx<=yb)probe+=`<circle cx="${cx}" cy="${Y(fx)}" r="5" fill="var(--ink)"/>`;
+  if(!showP){}else if(isFinite(px0)&&px0>=ya&&px0<=yb)probe+=`<circle cx="${cx}" cy="${Y(px0)}" r="5.5" fill="var(--poly)" stroke="var(--bg)" stroke-width="2"/>`;
+  else probe+=`<text x="${cx+6}" y="${px0>yb?m.t+62:H-m.b-8}" style="fill:var(--poly)">Pₙ(x) off chart ${px0>yb?'↑':'↓'}</text>`;
+  probe+=`<text x="${Math.min(cx+6,W-40)}" y="${H-m.b-8}" style="fill:var(--ink)">x</text>`;
+  const ax=X(st.a),fa=f.f(st.a),tag=`x₀ = ${fmt(st.a,3)}`,tw=tag.length*7.6+18,tx=Math.max(m.l+2,Math.min(W-m.r-tw-2,ax-tw/2));
+  let ctr=`<line x1="${ax}" x2="${ax}" y1="${m.t+26}" y2="${H-m.b}" stroke="var(--ctr)" stroke-width="2" stroke-dasharray="6 4" opacity=".8"/>`;
+  ctr+=`<path d="M${ax-8} ${H-m.b} L${ax+8} ${H-m.b} L${ax} ${H-m.b-13}Z" fill="var(--ctr)"/>`;
+  if(isFinite(fa)&&fa>=ya&&fa<=yb)ctr+=`<circle class="pulse" cx="${ax}" cy="${Y(fa)}" r="9" fill="none" stroke="var(--ctr)" stroke-width="3"/><circle cx="${ax}" cy="${Y(fa)}" r="15" fill="var(--ctr)" opacity=".18"/><circle cx="${ax}" cy="${Y(fa)}" r="7.5" fill="var(--ctr)" stroke="var(--bg)" stroke-width="2.5"/>`;
+  ctr+=`<rect x="${tx}" y="${m.t+3}" width="${tw}" height="24" rx="12" fill="var(--ctr)"/><text x="${tx+tw/2}" y="${m.t+20}" text-anchor="middle" style="fill:var(--bg);stroke:none;font-weight:700;font-family:'Space Grotesk',sans-serif">${tag}</text>`;
+  s.innerHTML=`<defs><clipPath id="cp"><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}"/></clipPath></defs>${showZ?zone:""}${g}${axes}<g clip-path="url(#cp)">${sg}<path d="${path(f.f,f.sing)}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>${showP?`<path d="${path(x=>P(x,st.n),[])}" fill="none" stroke="var(--poly)" stroke-width="3" stroke-linejoin="round"/>`:""}${probe}${ctr}</g>`;
+}
+
+function errors(){const c=getC(),fx=F().f(st.x),h=st.x-st.a;const out=[];let s=0,hp=1;for(let n=0;n<=N;n++){s+=c[n]*hp;hp*=h;out.push(Math.abs(fx-s))}return out}
+
+function drawErr(errs){
+  const s=$('err'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const m={l:52,r:12,t:12,b:30};
+  const lg=errs.map(e=>!isFinite(e)?NaN:e===0?-16:Math.max(-16,Math.log10(e)));
+  const top=Math.min(12,Math.max(2,Math.ceil(Math.max(...lg.filter(isFinite))))),bot=-16;
+  const X=n=>m.l+n/N*(W-m.l-m.r),Y=v=>m.t+(top-v)/(top-bot)*(H-m.t-m.b);
+  let g='';const step=top-bot>20?6:4;
+  for(let v=Math.floor(top/step)*step;v>=bot;v-=step)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">10${sup(v)}</text>`;
+  for(let n=0;n<=N;n+=W<520?10:5)g+=`<text x="${X(n)}" y="${H-10}" text-anchor="middle">${n}</text>`;
+  g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(-6)}" y2="${Y(-6)}" stroke="var(--zink)" stroke-dasharray="5 4"/><text x="${W-m.r}" y="${Y(-6)-6}" text-anchor="end" style="fill:var(--zink)">10⁻⁶ target</text>`;
+  let d='',pen=false;lg.forEach((v,n)=>{if(!isFinite(v)){pen=false;return}d+=(pen?'L':'M')+X(n)+' '+Y(v);pen=true});
+  const dots=lg.map((v,n)=>isFinite(v)?`<circle cx="${X(n)}" cy="${Y(v)}" r="${n===st.n?7:3.5}" fill="${n===st.n?'var(--poly)':'var(--ink)'}" stroke="var(--bg)" stroke-width="${n===st.n?2:0}"/>`:'').join('');
+  s.innerHTML=`${g}<text x="${(W+m.l)/2}" y="${H}" text-anchor="middle" style="font-size:12px">degree n</text><path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.5" opacity=".5"/>${dots}`;
+}
+
+function verdict(errs){
+  const f=F(),R=f.R(st.a),d=Math.abs(st.x-st.a),fx=f.f(st.x);
+  let cls='',txt;
+  if(!isFinite(fx))txt=`f is not defined at x = ${fmt(st.x)}, so there is nothing to approximate here.`;
+  else if(st.fn==='bump'&&Math.abs(st.a)<1e-9&&st.x!==0){cls='out';txt=`Every coefficient at x₀ = 0 is 0, so Pₙ(x) = 0 for all n. The series converges, but to 0, not to f(x) = ${fmt(fx)}. The error never shrinks.`}
+  else if(!isFinite(R))txt=`R = ∞: converges at every x. Terms shrink like |x − x₀|ⁿ/n!, so farther points just need more terms.`;
+  else if(d<R-1e-9){const r=d/R;txt=`Inside the band: |x − x₀|/R = ${r.toFixed(2)}. Each extra degree multiplies the error by about ${r.toFixed(2)}${r>0.8?', so convergence is slow this close to the edge':''}.`}
+  else if(d>R+1e-9){cls='out';txt=`Outside the band: |x − x₀| = ${fmt(d,3)} > R = ${fmt(R,3)}. More terms make it worse. Move the center x₀ closer to x.`}
+  else{cls='out';txt=`Exactly on the edge |x − x₀| = R. Convergence here has to be checked case by case.`}
+  const need=errs.findIndex(e=>e<1e-6);
+  $('verdict').className='verdict '+cls;$('verdict').textContent=txt;
+  $('facts').textContent=`R = ${isFinite(R)?fmt(R,4):'∞'} · |x − x₀| = ${fmt(d,4)} · degree for error < 10⁻⁶ here: ${need<0?'not reached by n = 30':'n = '+need}`;
+}
+
+function formula(){
+  const c=getC(),a=st.a,show=Math.min(st.n,5);
+  const hs=Math.abs(a)<1e-9?'<span class="m">x</span>':`(<span class="m">x</span> ${a<0?'+':'−'} ${fmt(Math.abs(a),4)})`;
+  let parts=[];
+  for(let k=0;k<=show;k++){const v=c[k];if(Math.abs(v)<1e-13)continue;const cv=fmt(Math.abs(v),4);const body=k===0?cv:`${cv==='1'?'':cv+'·'}${hs}${k>1?'<sup>'+k+'</sup>':''}`;parts.push({neg:v<0,body})}
+  let h=parts.length?parts.map((p,i)=>(i?(p.neg?' − ':' + '):(p.neg?'−':''))+`<span class="c">${p.body}</span>`).join(''):'0';
+  if(st.n>5)h+=` + ⋯ <span style="color:var(--mute);font-size:15px">(${st.n-5} more term${st.n-5>1?'s':''})</span>`;
+  $('formula').innerHTML=`P<sub>${st.n}</sub>(<span class="m">x</span>) = ${h}`;
+}
+
+function render(){
+  fixState();
+  const f=F();
+  document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fn===st.fn));
+  $('fnnote').textContent=f.note;$('lgf').textContent='f(x) = '+f.name;$('lgn').textContent=st.n;
+  $('n').value=st.n;$('a').value=st.a;$('x').value=st.x;
+  $('on').textContent=st.n;$('oa').textContent=fmt(st.a,3);$('ox').textContent=fmt(+st.x.toFixed(2),4);
+  const fx=f.f(st.x),p=P(st.x,st.n);
+  $('rf').textContent=fmt(fx,5);$('rp').textContent=fmt(p,5);$('re').textContent=isFinite(fx)?fmt(Math.abs(fx-p),3):'–';
+  const errs=errors();
+  drawPlot();drawErr(errs);verdict(errs);formula();
+}
+
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play degree 0 → 30'}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){stop();setFn(b.dataset.fn)}});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('.preset');if(!b)return;stop();st={...PRESETS[b.dataset.i].s};syncRanges();render()});
+$('n').addEventListener('input',e=>{stop();st.n=+e.target.value;render()});
+$('a').addEventListener('input',e=>{st.a=+e.target.value;render()});
+$('x').addEventListener('input',e=>{st.x=+e.target.value;render()});
+$("showp").addEventListener("change",e=>{showP=e.target.checked;render()});
+$("showz").addEventListener("change",e=>{showZ=e.target.checked;render()});
+$('reset').addEventListener('click',()=>{stop();setFn(st.fn)});
+$('play').addEventListener('click',()=>{if(timer){stop();return}st.n=0;render();$('play').textContent='Pause';timer=setInterval(()=>{if(st.n>=N){stop();return}st.n++;render()},matchMedia('(prefers-reduced-motion: reduce)').matches?600:280)});
+
+const plot=$('plot');
+const setX=e=>{const r=plot.getBoundingClientRect(),[xa,xb]=F().view,m={l:38,r:10};let x=xa+(e.clientX-r.left-m.l)/(r.width-m.l-m.r)*(xb-xa);st.x=+Math.max(xa,Math.min(xb,x)).toFixed(2);render()};
+plot.addEventListener('pointerdown',e=>{plot.setPointerCapture(e.pointerId);setX(e)});
+plot.addEventListener('pointermove',e=>{if(e.buttons)setX(e)});
+
+const ro=new ResizeObserver(()=>render());ro.observe($('plotfig'));ro.observe($('errfig'));
+syncRanges();render();
+}
+</script>
+</body>
+</html>
