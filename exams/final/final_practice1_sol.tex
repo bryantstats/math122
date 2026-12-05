@@ -21,7 +21,7 @@ Each solution starts with a box listing the \textbf{formulas used}, then the ste
 
 \section*{Part I: Exam 1 review}
 \par\medskip\noindent{\color{pr}\large\textbf{Problem 1}}\quad\textbf{(Section 5.4: Length of a plane curve)}\par\nopagebreak
-Find the exact arc length of the curve \(y = 3x^{3/2} - 1\) over the interval from \(x = 0\) to \(x = 1\).
+Find the exact arc length of the curve \(y = 2x^{3/2} - 1\) over the interval from \(x = 0\) to \(x = 1\).
 \begin{formbox}
 \textbf{Arc length (5.4):}\ \ $L=\displaystyle\int_a^b\sqrt{1+\left(\frac{dy}{dx}\right)^2}\,dx$\par
 \textbf{Power rule:}\ \ $\dfrac{d}{dx}x^{r}=r\,x^{r-1},\qquad \displaystyle\int x^{r}\,dx=\frac{x^{r+1}}{r+1}+C\ \ (r\ne-1)$\par
@@ -32,35 +32,33 @@ The arc length formula for a function \(y = f(x)\) on \([a, b]\) is: \[L = \int_
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \item
-  \textbf{Find the derivative \(\frac{dy}{dx}\):} \[\frac{dy}{dx} = 3 \cdot \frac{3}{2}x^{1/2} = \frac{9}{2}x^{1/2}\]
+  \textbf{Find the derivative \(\frac{dy}{dx}\):} \[\frac{dy}{dx} = 2 \cdot \frac{3}{2}x^{1/2} = 3x^{1/2}\]
 \item
-  \textbf{Square the derivative:} \[\left(\frac{dy}{dx}\right)^2 = \left(\frac{9}{2}x^{1/2}\right)^2 = \frac{81}{4}x\]
+  \textbf{Square the derivative:} \[\left(\frac{dy}{dx}\right)^2 = \left(3x^{1/2}\right)^2 = 9x\]
 \item
-  \textbf{Set up the integral:} \[L = \int_{0}^{1} \sqrt{1 + \frac{81}{4}x}\, dx\]
+  \textbf{Set up the integral:} \[L = \int_{0}^{1} \sqrt{1 + 9x}\, dx\]
 \item
-  \textbf{Evaluate using substitution:} Let \(u = 1 + \frac{81}{4}x\), which gives \(du = \frac{81}{4}\, dx \implies dx = \frac{4}{81}\, du\).
+  \textbf{Evaluate using substitution:} Let \(u = 1 + 9x\), which gives \(du = 9\, dx \implies dx = \frac{1}{9}\, du\).
 
   \begin{itemize}
   \tightlist
   \item
     When \(x = 0\): \(u = 1\)
   \item
-    When \(x = 1\): \(u = 1 + \frac{81}{4} = \frac{85}{4}\)
+    When \(x = 1\): \(u = 1 + 9 = 10\)
   \end{itemize}
 
   \[
   \begin{aligned}
-  L &= \frac{4}{81} \int_{1}^{85/4} u^{1/2}\, du \\
-    &= \frac{4}{81} \left[ \frac{2}{3}u^{3/2} \right]_{1}^{85/4} \\
-    &= \frac{8}{243} \left[ \left(\frac{85}{4}\right)^{3/2} - 1 \right] \\
-    &= \frac{8}{243} \left( \frac{85\sqrt{85}}{8} - 1 \right) \\
-    &= \frac{85\sqrt{85} - 8}{243}
-    & \approx 3.1920
+  L &= \frac{1}{9} \int_{1}^{10} u^{1/2}\, du \\
+    &= \frac{1}{9} \left[ \frac{2}{3}u^{3/2} \right]_{1}^{10} \\
+    &= \frac{2}{27} \left( 10^{3/2} - 1 \right) \\
+    &= \frac{2\left(10\sqrt{10} - 1\right)}{27} \approx 2.26835
   \end{aligned}
   \]
 \end{enumerate}
 \par\medskip\noindent{\color{pr}\large\textbf{Problem 2}}\quad\textbf{(Section 6.5: L'H\^opital's Rule, $0/0$)}\par\nopagebreak
-Find the limit: \[\lim_{x\to 0}\frac{e^x - 1}{\sin x}\]
+Find the limit: \[\lim_{x\to 0}\frac{e^{2x} - 1}{\sin x}\]
 \begin{formbox}
 \textbf{L'H\^opital's Rule (6.5):}\ \ $\text{If }\lim\frac{f(x)}{g(x)}\text{ has the form }\frac00\text{ or }\frac{\infty}{\infty},\ \text{then }\lim\frac{f(x)}{g(x)}=\lim\frac{f'(x)}{g'(x)}$\par
 \textbf{Derivative of $e^{ax}$:}\ \ $\dfrac{d}{dx}e^{ax}=a\,e^{ax}$\par
@@ -68,20 +66,20 @@ Find the limit: \[\lim_{x\to 0}\frac{e^x - 1}{\sin x}\]
 \end{formbox}
 Direct substitution produces the indeterminate form: \[\frac{e^0 - 1}{\sin 0} = \frac{0}{0}\]
 
-Apply L'Hôpital's Rule by differentiating the numerator and denominator: \[\lim_{x\to 0}\frac{\frac{d}{dx}(e^x - 1)}{\frac{d}{dx}(\sin x)} = \lim_{x\to 0}\frac{e^x}{\cos x}\]
+Apply L'Hôpital's Rule by differentiating the numerator and denominator: \[\lim_{x\to 0}\frac{\frac{d}{dx}(e^{2x} - 1)}{\frac{d}{dx}(\sin x)} = \lim_{x\to 0}\frac{2e^{2x}}{\cos x}\]
 
-Evaluate the limit: \[\frac{e^0}{\cos 0} = \frac{1}{1} = 1\]
+Evaluate the limit: \[\frac{2e^0}{\cos 0} = \frac{2}{1} = 2\]
 \par\medskip\noindent{\color{pr}\large\textbf{Problem 3}}\quad\textbf{(Section 6.5: L'H\^opital's Rule, $\infty/\infty$)}\par\nopagebreak
-Find the limit: \[\lim_{x\to +\infty} xe^{-x}\]
+Find the limit: \[\lim_{x\to +\infty} xe^{-2x}\]
 \begin{formbox}
 \textbf{L'H\^opital's Rule (6.5):}\ \ $\text{If }\lim\frac{f(x)}{g(x)}\text{ has the form }\frac00\text{ or }\frac{\infty}{\infty},\ \text{then }\lim\frac{f(x)}{g(x)}=\lim\frac{f'(x)}{g'(x)}$\par
 \textbf{Derivative of $e^{ax}$:}\ \ $\dfrac{d}{dx}e^{ax}=a\,e^{ax}$\par
 \end{formbox}
-Rewrite the expression in fractional form: \[\lim_{x\to +\infty} \frac{x}{e^x}\]
+Rewrite the expression in fractional form: \[\lim_{x\to +\infty} \frac{x}{e^{2x}}\]
 
-Direct evaluation yields the indeterminate form \(\frac{\infty}{\infty}\). Applying L'Hôpital's Rule: \[\lim_{x\to +\infty} \frac{\frac{d}{dx}(x)}{\frac{d}{dx}(e^x)} = \lim_{x\to +\infty} \frac{1}{e^x} = 0\]
+Direct evaluation yields the indeterminate form \(\frac{\infty}{\infty}\). Applying L'Hôpital's Rule: \[\lim_{x\to +\infty} \frac{\frac{d}{dx}(x)}{\frac{d}{dx}(e^{2x})} = \lim_{x\to +\infty} \frac{1}{2e^{2x}} = 0\]
 \par\medskip\noindent{\color{pr}\large\textbf{Problem 4}}\quad\textbf{(Section 6.7: Inverse trig functions with $u$-substitution)}\par\nopagebreak
-Evaluate the definite integral: \[\int_{1}^{\sqrt{3}} \frac{\sqrt{\tan^{-1}x}}{1 + x^2}\, dx\]
+Evaluate the definite integral: \[\int_{0}^{1} \frac{\sqrt{\tan^{-1}x}}{1 + x^2}\, dx\]
 \begin{formbox}
 \textbf{Derivative of $\tan^{-1}x$ (6.7):}\ \ $\dfrac{d}{dx}\tan^{-1}x=\dfrac{1}{1+x^{2}}$\par
 \textbf{$u$-substitution:}\ \ $\displaystyle\int_a^b f(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du\quad(\text{change the limits})$\par
@@ -94,43 +92,124 @@ Find the transformed bounds:
 \begin{itemize}
 \tightlist
 \item
-  When \(x = 1\): \(u = \tan^{-1}(1) = \frac{\pi}{4}\)
+  When \(x = 0\): \(u = \tan^{-1}(0) = 0\)
 \item
-  When \(x = \sqrt{3}\): \(u = \tan^{-1}(\sqrt{3}) = \frac{\pi}{3}\)
+  When \(x = 1\): \(u = \tan^{-1}(1) = \frac{\pi}{4}\)
 \end{itemize}
 
 Substitute and integrate: \[
 \begin{aligned}
-\int_{\pi/4}^{\pi/3} u^{1/2}\, du &= \left[ \frac{2}{3}u^{3/2} \right]_{\pi/4}^{\pi/3} \\
-&= \frac{2}{3} \left[ \left(\frac{\pi}{3}\right)^{3/2} - \left(\frac{\pi}{4}\right)^{3/2} \right] \\
-&= \frac{2\pi\sqrt{\pi}}{3} \left( \frac{\sqrt{3}}{9} - \frac{1}{8} \right) \\
-& \approx .25
+\int_{0}^{\pi/4} u^{1/2}\, du &= \left[ \frac{2}{3}u^{3/2} \right]_{0}^{\pi/4} \\
+&= \frac{2}{3} \left(\frac{\pi}{4}\right)^{3/2} - 0 \\
+&= \frac{2}{3}\cdot\frac{\pi\sqrt{\pi}}{8} = \frac{\pi\sqrt{\pi}}{12} \\
+& \approx 0.46403
 \end{aligned}
 \]
 \par\medskip\noindent{\color{pr}\large\textbf{Problem 5}}\quad\textbf{(Section 6.7: Integrals giving $\tan^{-1}$)}\par\nopagebreak
-Evaluate the integral: \[\int \frac{\sin\theta}{\cos^2\theta + 1}\, d\theta\]
+Evaluate the integral: \[\int \frac{\cos\theta}{\sin^2\theta + 1}\, d\theta\]
 \begin{formbox}
 \textbf{Integral giving $\tan^{-1}$ (6.7):}\ \ $\displaystyle\int\frac{du}{1+u^{2}}=\tan^{-1}u+C$\par
 \textbf{$u$-substitution:}\ \ $\displaystyle\int_a^b f(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du\quad(\text{change the limits})$\par
 \textbf{Derivatives of $\sin$ and $\cos$:}\ \ $\dfrac{d}{dx}\sin x=\cos x,\qquad \dfrac{d}{dx}\cos x=-\sin x$\par
 \end{formbox}
-Let \(u = \cos\theta\), so \(du = -\sin\theta\, d\theta \implies \sin\theta\, d\theta = -du\): \[
+Let \(u = \sin\theta\), so \(du = \cos\theta\, d\theta\): \[
 \begin{aligned}
-\int \frac{-du}{u^2 + 1} &= -\int \frac{du}{1 + u^2} \\
-&= -\tan^{-1}(u) + C \\
-&= -\tan^{-1}(\cos\theta) + C
+\int \frac{du}{u^2 + 1} &= \int \frac{du}{1 + u^2} \\
+&= \tan^{-1}(u) + C \\
+&= \tan^{-1}(\sin\theta) + C
 \end{aligned}
 \]
 
 \section*{Part II: Exam 2 review}
 \par\medskip\noindent{\color{pr}\large\textbf{Problem 6}}\quad\textbf{(Section 7.2: Integration by parts)}\par\nopagebreak
-Evaluate \[I = \int x^3 \ln x \, dx\]
+Evaluate \[I = \int x^2 \ln x \, dx\]
 \begin{formbox}
 \textbf{Integration by parts (7.2):}\ \ $\displaystyle\int u\,dv=uv-\int v\,du,\qquad \int_a^b u\,dv=\big[uv\big]_a^b-\int_a^b v\,du$\par
 \textbf{LIATE (choosing $u$):}\ \ $\text{Logarithmic, Inverse trig, Algebraic, Trig, Exponential}$\par
 \textbf{Power rule:}\ \ $\dfrac{d}{dx}x^{r}=r\,x^{r-1},\qquad \displaystyle\int x^{r}\,dx=\frac{x^{r+1}}{r+1}+C\ \ (r\ne-1)$\par
 \end{formbox}
-\textbf{Choosing \(u\) with LIATE} (Logarithmic, Inverse trig, Algebraic, Trigonometric, Exponential): pick \(u\) as the function whose type comes first in the list. Here \(\ln x\) is \textbf{L}ogarithmic and \(x^3\) is \textbf{A}lgebraic, so L comes first and \(u = \ln x\).
+\textbf{Choosing \(u\) with LIATE} (Logarithmic, Inverse trig, Algebraic, Trigonometric, Exponential): pick \(u\) as the function whose type comes first in the list. Here \(\ln x\) is \textbf{L}ogarithmic and \(x^2\) is \textbf{A}lgebraic, so L comes first and \(u = \ln x\).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1304}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{L}ogarithmic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{I}nverse trig
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{A}lgebraic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{T}rigonometric
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{E}xponential
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Function & \(\ln x\) & & \(x^2\) & & \\
+Role & \(u\) & & \(dv\) & & \\
+\end{longtable}
+
+\(u = \ln x,\ dv = x^2\,dx \Rightarrow du = \frac{1}{x}dx,\ v = \frac{x^3}{3}\)
+
+Apply \(\int u\,dv = uv - \int v\,du\): \[= \frac{x^3}{3}\ln x - \int \frac{x^3}{3}\cdot\frac{1}{x}\,dx = \frac{x^3}{3}\ln x - \int \frac{x^2}{3}\,dx = \frac{x^3}{3}\ln x - \frac{x^3}{9} + C\]
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 7}}\quad\textbf{(Section 7.2: Integration by parts, tabular method)}\par\nopagebreak
+Evaluate \[I = \int x^3 e^x \, dx\]
+\begin{formbox}
+\textbf{Integration by parts (7.2):}\ \ $\displaystyle\int u\,dv=uv-\int v\,du,\qquad \int_a^b u\,dv=\big[uv\big]_a^b-\int_a^b v\,du$\par
+\textbf{Tabular method (7.2):}\ \ $\text{$u$ = polynomial: differentiate to 0, integrate $dv$; signs }+,-,+,\dots$\par
+\end{formbox}
+Integrating by parts once only lowers \(x^3\) to \(x^2\), so we would need three rounds. The \textbf{tabular method} does all of them at once.
+
+\textbf{Set up the table.} In the \(D\) column, differentiate \(u = x^3\) until it reaches \(0\). In the \(I\) column, integrate \(dv = e^x\,dx\) the same number of times. Attach alternating signs \(+, -, +, -, \dots\) to the \(D\) column.
+
+\begin{longtable}[]{@{}ccc@{}}
+\toprule\noalign{}
+Sign & \(D\) (differentiate \(x^3\)) & \(I\) (integrate \(e^x\)) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(+\) & \(x^3\) & \(e^x\) \\
+\(-\) & \(3x^2\) & \(e^x\) \\
+\(+\) & \(6x\) & \(e^x\) \\
+\(-\) & \(6\) & \(e^x\) \\
+& \(0\) & \(e^x\) \\
+\end{longtable}
+
+\textbf{Multiply along the diagonals.} Each entry in the \(D\) column, with its sign, is multiplied by the \(I\) entry one row below it:
+
+\begin{itemize}
+\tightlist
+\item
+  \((+)\;x^3 \cdot e^x\)
+\item
+  \((-)\;3x^2 \cdot e^x\)
+\item
+  \((+)\;6x \cdot e^x\)
+\item
+  \((-)\;6 \cdot e^x\)
+\end{itemize}
+
+We stop when the \(D\) column hits \(0\), so no integral is left over.
+
+\textbf{Add the products:} \[\int x^3 e^x\,dx = x^3e^x - 3x^2e^x + 6xe^x - 6e^x + C = e^x\left(x^3 - 3x^2 + 6x - 6\right) + C\]
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 8}}\quad\textbf{(Section 7.2: Integration by parts, definite integral)}\par\nopagebreak
+Evaluate the definite integral \[\int_1^e x^3 \ln x \, dx\]
+\begin{formbox}
+\textbf{Integration by parts (7.2):}\ \ $\displaystyle\int u\,dv=uv-\int v\,du,\qquad \int_a^b u\,dv=\big[uv\big]_a^b-\int_a^b v\,du$\par
+\textbf{LIATE (choosing $u$):}\ \ $\text{Logarithmic, Inverse trig, Algebraic, Trig, Exponential}$\par
+\textbf{Power rule:}\ \ $\dfrac{d}{dx}x^{r}=r\,x^{r-1},\qquad \displaystyle\int x^{r}\,dx=\frac{x^{r+1}}{r+1}+C\ \ (r\ne-1)$\par
+\end{formbox}
+\textbf{Choosing \(u\) with LIATE:} \(\ln x\) is \textbf{L}ogarithmic and \(x^3\) is \textbf{A}lgebraic, so L comes first and \(u = \ln x\).
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1304}}
@@ -162,101 +241,17 @@ Role & \(u\) & & \(dv\) & & \\
 
 \(u = \ln x,\ dv = x^3\,dx \Rightarrow du = \frac{1}{x}dx,\ v = \frac{x^4}{4}\)
 
-Apply \(\int u\,dv = uv - \int v\,du\): \[= \frac{x^4}{4}\ln x - \int \frac{x^4}{4}\cdot\frac{1}{x}\,dx = \frac{x^4}{4}\ln x - \int \frac{x^3}{4}\,dx = \frac{x^4}{4}\ln x - \frac{x^4}{16} + C\]
-\par\medskip\noindent{\color{pr}\large\textbf{Problem 7}}\quad\textbf{(Section 7.2: Integration by parts, tabular method)}\par\nopagebreak
-Evaluate \[I = \int x^4 e^x \, dx\]
-\begin{formbox}
-\textbf{Integration by parts (7.2):}\ \ $\displaystyle\int u\,dv=uv-\int v\,du,\qquad \int_a^b u\,dv=\big[uv\big]_a^b-\int_a^b v\,du$\par
-\textbf{Tabular method (7.2):}\ \ $\text{$u$ = polynomial: differentiate to 0, integrate $dv$; signs }+,-,+,\dots$\par
-\end{formbox}
-Integrating by parts once only lowers \(x^4\) to \(x^3\), so we would need four rounds. The \textbf{tabular method} does all of them at once.
+Apply \(\int_a^b u\,dv = \big[uv\big]_a^b - \int_a^b v\,du\): \[= \left[\frac{x^4}{4}\ln x\right]_1^e - \int_1^e \frac{x^3}{4}\,dx = \left[\frac{x^4}{4}\ln x - \frac{x^4}{16}\right]_1^e\]
 
-\textbf{Set up the table.} In the \(D\) column, differentiate \(u = x^4\) until it reaches \(0\). In the \(I\) column, integrate \(dv = e^x\,dx\) the same number of times. Attach alternating signs \(+, -, +, -, \dots\) to the \(D\) column.
-
-\begin{longtable}[]{@{}ccc@{}}
-\toprule\noalign{}
-Sign & \(D\) (differentiate \(x^4\)) & \(I\) (integrate \(e^x\)) \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-\(+\) & \(x^4\) & \(e^x\) \\
-\(-\) & \(4x^3\) & \(e^x\) \\
-\(+\) & \(12x^2\) & \(e^x\) \\
-\(-\) & \(24x\) & \(e^x\) \\
-\(+\) & \(24\) & \(e^x\) \\
-& \(0\) & \(e^x\) \\
-\end{longtable}
-
-\textbf{Multiply along the diagonals.} Each entry in the \(D\) column, with its sign, is multiplied by the \(I\) entry one row below it:
-
-\begin{itemize}
-\tightlist
-\item
-  \((+)\;x^4 \cdot e^x\)
-\item
-  \((-)\;4x^3 \cdot e^x\)
-\item
-  \((+)\;12x^2 \cdot e^x\)
-\item
-  \((-)\;24x \cdot e^x\)
-\item
-  \((+)\;24 \cdot e^x\)
-\end{itemize}
-
-We stop when the \(D\) column hits \(0\), so no integral is left over.
-
-\textbf{Add the products:} \[\int x^4 e^x\,dx = x^4e^x - 4x^3e^x + 12x^2e^x - 24xe^x + 24e^x + C = e^x\left(x^4 - 4x^3 + 12x^2 - 24x + 24\right) + C\]
-\par\medskip\noindent{\color{pr}\large\textbf{Problem 8}}\quad\textbf{(Section 7.2: Integration by parts, definite integral)}\par\nopagebreak
-Evaluate the definite integral \[\int_1^e x \ln x \, dx\]
-\begin{formbox}
-\textbf{Integration by parts (7.2):}\ \ $\displaystyle\int u\,dv=uv-\int v\,du,\qquad \int_a^b u\,dv=\big[uv\big]_a^b-\int_a^b v\,du$\par
-\textbf{LIATE (choosing $u$):}\ \ $\text{Logarithmic, Inverse trig, Algebraic, Trig, Exponential}$\par
-\textbf{Power rule:}\ \ $\dfrac{d}{dx}x^{r}=r\,x^{r-1},\qquad \displaystyle\int x^{r}\,dx=\frac{x^{r+1}}{r+1}+C\ \ (r\ne-1)$\par
-\end{formbox}
-\textbf{Choosing \(u\) with LIATE:} \(\ln x\) is \textbf{L}ogarithmic and \(x\) is \textbf{A}lgebraic, so L comes first and \(u = \ln x\).
-
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1304}}
-  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
-  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
-  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
-  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
-  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\textbf{L}ogarithmic
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\textbf{I}nverse trig
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\textbf{A}lgebraic
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\textbf{T}rigonometric
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\textbf{E}xponential
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-Function & \(\ln x\) & & \(x\) & & \\
-Role & \(u\) & & \(dv\) & & \\
-\end{longtable}
-
-\(u = \ln x,\ dv = x\,dx \Rightarrow du = \frac{1}{x}dx,\ v = \frac{x^2}{2}\)
-
-Apply \(\int_a^b u\,dv = \big[uv\big]_a^b - \int_a^b v\,du\): \[= \left[\frac{x^2}{2}\ln x\right]_1^e - \int_1^e \frac{x}{2}\,dx = \left[\frac{x^2}{2}\ln x - \frac{x^2}{4}\right]_1^e\]
-
-Evaluate, using \(\ln e = 1\) and \(\ln 1 = 0\): \[= \left[\frac{x^2}{2}\ln x - \frac{x^2}{4}\right]_1^e = \left(\frac{e^2}{2} - \frac{e^2}{4}\right) - \left(0 - \frac{1}{4}\right) = \frac{e^2 + 1}{4}\]
+Evaluate, using \(\ln e = 1\) and \(\ln 1 = 0\): \[= \left[\frac{x^4}{4}\ln x - \frac{x^4}{16}\right]_1^e = \left(\frac{e^4}{4} - \frac{e^4}{16}\right) - \left(0 - \frac{1}{16}\right) = \frac{3e^4 + 1}{16}\]
 \par\medskip\noindent{\color{pr}\large\textbf{Problem 9}}\quad\textbf{(Section 7.3: Powers of sine and cosine)}\par\nopagebreak
-Evaluate \[I = \int \sin^5 x \cos^2 x \, dx\]
+Evaluate \[I = \int \sin^5 x \cos^4 x \, dx\]
 \begin{formbox}
 \textbf{Pythagorean identity (7.3):}\ \ $\sin^{2}x+\cos^{2}x=1$\par
 \textbf{Odd-power rule (7.3):}\ \ $\textstyle\int\sin^m x\cos^n x\,dx:\ n\text{ odd}\Rightarrow u=\sin x;\ \ m\text{ odd}\Rightarrow u=\cos x$\par
 \textbf{Power rule:}\ \ $\dfrac{d}{dx}x^{r}=r\,x^{r-1},\qquad \displaystyle\int x^{r}\,dx=\frac{x^{r+1}}{r+1}+C\ \ (r\ne-1)$\par
 \end{formbox}
-This is \(\int \sin^m x\cos^n x\,dx\) with \(m = 5\) and \(n = 2\). In the table \textbf{Integrating Products of Sines and Cosines}, \(m\) is odd, so we follow the \textbf{``\(m\) odd''} row:
+This is \(\int \sin^m x\cos^n x\,dx\) with \(m = 5\) and \(n = 4\). In the table \textbf{Integrating Products of Sines and Cosines}, \(m\) is odd, so we follow the \textbf{``\(m\) odd''} row:
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
@@ -277,15 +272,15 @@ Relevant identity
 \(m\) odd & Split off a factor of \(\sin x\). Apply the relevant identity. Make the substitution \(u = \cos x\). & \(\sin^2 x = 1 - \cos^2 x\) \\
 \end{longtable}
 
-\textbf{Split off a factor of \(\sin x\):} \[\int \sin^5 x\cos^2 x\,dx = \int \sin^4 x\cos^2 x\,\sin x\,dx = \int (\sin^2 x)^2\cos^2 x\,\sin x\,dx\]
+\textbf{Split off a factor of \(\sin x\):} \[\int \sin^5 x\cos^4 x\,dx = \int \sin^4 x\cos^4 x\,\sin x\,dx = \int (\sin^2 x)^2\cos^4 x\,\sin x\,dx\]
 
-\textbf{Apply the identity} \(\sin^2 x = 1 - \cos^2 x\): \[= \int (1-\cos^2 x)^2\cos^2 x\,\sin x\,dx\]
+\textbf{Apply the identity} \(\sin^2 x = 1 - \cos^2 x\): \[= \int (1-\cos^2 x)^2\cos^4 x\,\sin x\,dx\]
 
-\textbf{Substitute} \(u = \cos x\), \(du = -\sin x\,dx\): \[= -\int (1-u^2)^2u^2\,du = -\int (u^2 - 2u^4 + u^6)\,du = -\frac{u^3}{3} + \frac{2u^5}{5} - \frac{u^7}{7} + C\]
+\textbf{Substitute} \(u = \cos x\), \(du = -\sin x\,dx\): \[= -\int (1-u^2)^2u^4\,du = -\int (u^4 - 2u^6 + u^8)\,du = -\frac{u^5}{5} + \frac{2u^7}{7} - \frac{u^9}{9} + C\]
 
-\[= -\frac{\cos^3 x}{3} + \frac{2\cos^5 x}{5} - \frac{\cos^7 x}{7} + C\]
+\[= -\frac{\cos^5 x}{5} + \frac{2\cos^7 x}{7} - \frac{\cos^9 x}{9} + C\]
 \par\medskip\noindent{\color{pr}\large\textbf{Problem 10}}\quad\textbf{(Section 7.3: Product-to-sum)}\par\nopagebreak
-Evaluate \[I = \int \cos x \sin 2x \, dx\]
+Evaluate \[I = \int \cos x \sin 4x \, dx\]
 \begin{formbox}
 \textbf{Product-to-sum (7.3):}\ \ $\sin A\cos B=\tfrac12\big[\sin(A-B)+\sin(A+B)\big],\ \ \sin A\sin B=\tfrac12\big[\cos(A-B)-\cos(A+B)\big]$\par
 \textbf{Basic trig integrals:}\ \ $\displaystyle\int\sin ax\,dx=-\frac{\cos ax}{a}+C,\qquad \int\cos ax\,dx=\frac{\sin ax}{a}+C$\par
@@ -294,91 +289,89 @@ Use the \textbf{product-to-sum identities}:
 
 \[\sin A\cos B = \frac{1}{2}\big[\sin(A-B) + \sin(A+B)\big]\] \[\sin A\sin B = \frac{1}{2}\big[\cos(A-B) - \cos(A+B)\big]\] \[\cos A\cos B = \frac{1}{2}\big[\cos(A-B) + \cos(A+B)\big]\]
 
-Here we have \(\sin 2x\cos x\), so use the first identity with \(A = 2x\), \(B = x\): \[\sin 2x\cos x = \frac{1}{2}\big[\sin x + \sin 3x\big]\]
+Here we have \(\sin 4x\cos x\), so use the first identity with \(A = 4x\), \(B = x\): \[\sin 4x\cos x = \frac{1}{2}\big[\sin 3x + \sin 5x\big]\]
 
 Recall the basic integrals (for \(a \neq 0\)): \[\int \sin(ax)\,dx = -\frac{1}{a}\cos(ax) + C \qquad \int \cos(ax)\,dx = \frac{1}{a}\sin(ax) + C\]
 
-Integrate term by term: \[\int \cos x\sin 2x\,dx = \frac{1}{2}\int (\sin x + \sin 3x)\,dx = -\frac{1}{2}\cos x - \frac{1}{6}\cos 3x + C\]
-
-(Equivalent form, using \(\sin 2x = 2\sin x\cos x\) and \(u = \cos x\): \(-\tfrac{2}{3}\cos^3 x + C\).)
+Integrate term by term: \[\int \cos x\sin 4x\,dx = \frac{1}{2}\int (\sin 3x + \sin 5x)\,dx = -\frac{1}{6}\cos 3x - \frac{1}{10}\cos 5x + C\]
 \par\medskip\noindent{\color{pr}\large\textbf{Problem 11}}\quad\textbf{(Section 7.5: Partial fractions, distinct linear factors)}\par\nopagebreak
-Evaluate \[\int \frac{1}{(3x-1)(6x+2)} \, dx\]
+Evaluate \[\int \frac{1}{(3x-1)(3x+1)} \, dx\]
 \begin{formbox}
 \textbf{Partial fractions, distinct factors (7.5):}\ \ $\dfrac{P(x)}{(x-a)(x-b)}=\dfrac{A}{x-a}+\dfrac{B}{x-b}$\par
 \textbf{Integral of $1/(ax+b)$:}\ \ $\displaystyle\int\frac{dx}{ax+b}=\frac1a\ln|ax+b|+C$\par
 \end{formbox}
-\textbf{Set up the partial fractions} with unknowns \(A\) and \(B\): \[\frac{1}{(3x-1)(6x+2)} = \frac{A}{3x-1} + \frac{B}{6x+2}\]
+\textbf{Set up the partial fractions} with unknowns \(A\) and \(B\): \[\frac{1}{(3x-1)(3x+1)} = \frac{A}{3x-1} + \frac{B}{3x+1}\]
 
-\textbf{Clear denominators} by multiplying both sides by \((3x-1)(6x+2)\): \[1 = A(6x+2) + B(3x-1)\]
+\textbf{Clear denominators} by multiplying both sides by \((3x-1)(3x+1)\): \[1 = A(3x+1) + B(3x-1)\]
 
-\textbf{Solve for \(A\) and \(B\).} Expand and match coefficients: \[1 = (6A + 3B)\,x + (2A - B)\]
+\textbf{Solve for \(A\) and \(B\).} Expand and match coefficients: \[1 = (3A + 3B)\,x + (A - B)\]
 
-\[\begin{cases} 6A + 3B = 0 & (\text{coefficient of } x)\\ 2A - B = 1 & (\text{constant term}) \end{cases}\]
+\[\begin{cases} 3A + 3B = 0 & (\text{coefficient of } x)\\ A - B = 1 & (\text{constant term}) \end{cases}\]
 
-From the first equation, \(B = -2A\). Substitute into the second: \(2A + 2A = 1\), so \(A = \tfrac{1}{4}\) and \(B = -\tfrac{1}{2}\).
+From the first equation, \(B = -A\). Substitute into the second: \(A + A = 1\), so \(A = \tfrac{1}{2}\) and \(B = -\tfrac{1}{2}\).
 
-\emph{Check by plugging in roots:} \(x = \tfrac{1}{3}\) gives \(1 = 4A \Rightarrow A = \tfrac14\); \(x = -\tfrac{1}{3}\) gives \(1 = -2B \Rightarrow B = -\tfrac12\). \(\checkmark\)
+\emph{Check by plugging in roots:} \(x = \tfrac{1}{3}\) gives \(1 = 2A \Rightarrow A = \tfrac12\); \(x = -\tfrac{1}{3}\) gives \(1 = -2B \Rightarrow B = -\tfrac12\). \(\checkmark\)
 
-\textbf{Integrate} (remember \(\int \frac{dx}{ax+b} = \frac{1}{a}\ln|ax+b|\)): \[\int \left(\frac{1/4}{3x-1} - \frac{1/2}{6x+2}\right)dx = \frac{1}{4}\cdot\frac{1}{3}\ln|3x-1| - \frac{1}{2}\cdot\frac{1}{6}\ln|6x+2| + C\]
+\textbf{Integrate} (remember \(\int \frac{dx}{ax+b} = \frac{1}{a}\ln|ax+b|\)): \[\int \left(\frac{1/2}{3x-1} - \frac{1/2}{3x+1}\right)dx = \frac{1}{2}\cdot\frac{1}{3}\ln|3x-1| - \frac{1}{2}\cdot\frac{1}{3}\ln|3x+1| + C\]
 
-\[= \frac{1}{12}\ln|3x-1| - \frac{1}{12}\ln|6x+2| + C = \frac{1}{12}\ln\left|\frac{3x-1}{6x+2}\right| + C\]
+\[= \frac{1}{6}\ln|3x-1| - \frac{1}{6}\ln|3x+1| + C = \frac{1}{6}\ln\left|\frac{3x-1}{3x+1}\right| + C\]
 \par\medskip\noindent{\color{pr}\large\textbf{Problem 12}}\quad\textbf{(Section 7.5: Partial fractions, repeated linear factor)}\par\nopagebreak
-Evaluate \[\int \frac{1}{x^2(x+2)} \, dx\]
+Evaluate \[\int \frac{1}{x^2(x+3)} \, dx\]
 \begin{formbox}
 \textbf{Partial fractions, repeated factor (7.5):}\ \ $\dfrac{P(x)}{x^{2}(x-a)}=\dfrac{A}{x}+\dfrac{B}{x^{2}}+\dfrac{C}{x-a}$\par
 \textbf{Integral of $1/(ax+b)$:}\ \ $\displaystyle\int\frac{dx}{ax+b}=\frac1a\ln|ax+b|+C$\par
 \textbf{Power rule:}\ \ $\dfrac{d}{dx}x^{r}=r\,x^{r-1},\qquad \displaystyle\int x^{r}\,dx=\frac{x^{r+1}}{r+1}+C\ \ (r\ne-1)$\par
 \end{formbox}
-\textbf{Set up the partial fractions} with unknowns \(A\), \(B\) and \(C\). The repeated factor \(x^2\) needs a term for each power: \[\frac{1}{x^2(x+2)} = \frac{A}{x} + \frac{B}{x^2} + \frac{C}{x+2}\]
+\textbf{Set up the partial fractions} with unknowns \(A\), \(B\) and \(C\). The repeated factor \(x^2\) needs a term for each power: \[\frac{1}{x^2(x+3)} = \frac{A}{x} + \frac{B}{x^2} + \frac{C}{x+3}\]
 
-\textbf{Clear denominators} by multiplying both sides by \(x^2(x+2)\): \[1 = Ax(x+2) + B(x+2) + Cx^2\]
+\textbf{Clear denominators} by multiplying both sides by \(x^2(x+3)\): \[1 = Ax(x+3) + B(x+3) + Cx^2\]
 
-\textbf{Solve for \(A\), \(B\) and \(C\).} Expand and match coefficients: \[1 = A(x^2 + 2x) + B(x + 2) + Cx^2\] \[1 = (A + C)\,x^2 + (2A + B)\,x + 2B\]
+\textbf{Solve for \(A\), \(B\) and \(C\).} Expand and match coefficients: \[1 = A(x^2 + 3x) + B(x + 3) + Cx^2\] \[1 = (A + C)\,x^2 + (3A + B)\,x + 3B\]
 
-\[\begin{cases} A + C = 0 & (\text{coefficient of } x^2)\\ 2A + B = 0 & (\text{coefficient of } x)\\ 2B = 1 & (\text{constant term}) \end{cases}\]
+\[\begin{cases} A + C = 0 & (\text{coefficient of } x^2)\\ 3A + B = 0 & (\text{coefficient of } x)\\ 3B = 1 & (\text{constant term}) \end{cases}\]
 
-From the third equation, \(B = \tfrac{1}{2}\). The second equation gives \(2A = -\tfrac{1}{2}\), so \(A = -\tfrac{1}{4}\). The first equation gives \(C = -A = \tfrac{1}{4}\).
+From the third equation, \(B = \tfrac{1}{3}\). The second equation gives \(3A = -\tfrac{1}{3}\), so \(A = -\tfrac{1}{9}\). The first equation gives \(C = -A = \tfrac{1}{9}\).
 
-\emph{Check by plugging in roots:} \(x = 0\) gives \(1 = 2B \Rightarrow B = \tfrac12\); \(x = -2\) gives \(1 = 4C \Rightarrow C = \tfrac14\). \(\checkmark\)
+\emph{Check by plugging in roots:} \(x = 0\) gives \(1 = 3B \Rightarrow B = \tfrac13\); \(x = -3\) gives \(1 = 9C \Rightarrow C = \tfrac19\). \(\checkmark\)
 
-\textbf{Integrate} each term, using \(\int x^{-2}\,dx = -x^{-1}\): \[\int \left(\frac{-1/4}{x} + \frac{1/2}{x^2} + \frac{1/4}{x+2}\right)dx\]
+\textbf{Integrate} each term, using \(\int x^{-2}\,dx = -x^{-1}\): \[\int \left(\frac{-1/9}{x} + \frac{1/3}{x^2} + \frac{1/9}{x+3}\right)dx\]
 
-\[\int \frac{1}{x^2(x+2)}\,dx = -\frac{1}{4}\ln|x| - \frac{1}{2x} + \frac{1}{4}\ln|x+2| + C\]
+\[\int \frac{1}{x^2(x+3)}\,dx = -\frac{1}{9}\ln|x| - \frac{1}{3x} + \frac{1}{9}\ln|x+3| + C\]
 
 \section*{Part III: Exam 3 review}
 \par\medskip\noindent{\color{pr}\large\textbf{Problem 13}}\quad\textbf{(Section 9.3: Geometric series)}\par\nopagebreak
-Determine whether \(\displaystyle\sum_{k=0}^{\infty} \frac{(-2)^{k}}{3^{k+1}} = \frac{1}{3} - \frac{2}{9} + \frac{4}{27} - \cdots\) converges. If it converges, find its sum.
+Determine whether \(\displaystyle\sum_{k=0}^{\infty} \frac{(-2)^{k}}{5^{k+1}} = \frac{1}{5} - \frac{2}{25} + \frac{4}{125} - \cdots\) converges. If it converges, find its sum.
 \begin{formbox}
 \textbf{Geometric series (9.3):}\ \ $\displaystyle\sum_{k=0}^{\infty}ar^{k}=\frac{a}{1-r}\ \text{ if }|r|<1\ (a=\text{first term});\ \text{diverges if }|r|\ge1$\par
 \end{formbox}
-The first term is \(a = \dfrac13\). Each term is the previous one times \(r = -\dfrac23\) (check: \(\dfrac13 \cdot \left(-\dfrac23\right) = -\dfrac29\)).
+The first term is \(a = \dfrac15\). Each term is the previous one times \(r = -\dfrac25\) (check: \(\dfrac15 \cdot \left(-\dfrac25\right) = -\dfrac{2}{25}\)).
 
-Since \(|r| = \dfrac23 < 1\), the series converges: \[
-\sum_{k=0}^{\infty} \frac{(-2)^{k}}{3^{k+1}} = \frac{a}{1 - r} = \frac{\frac13}{1 + \frac23} = \frac{\frac13}{\frac53} = \frac15.
+Since \(|r| = \dfrac25 < 1\), the series converges: \[
+\sum_{k=0}^{\infty} \frac{(-2)^{k}}{5^{k+1}} = \frac{a}{1 - r} = \frac{\frac15}{1 + \frac25} = \frac{\frac15}{\frac75} = \frac17.
 \]
 
-\textbf{Answer:} converges, sum \(= \dfrac15\).
+\textbf{Answer:} converges, sum \(= \dfrac17\).
 \par\medskip\noindent{\color{pr}\large\textbf{Problem 14}}\quad\textbf{(Section 9.3: Telescoping sums)}\par\nopagebreak
-Find a closed form for \(s_n\) for \(\displaystyle\sum_{k=1}^{\infty} \frac{2}{k^{2} + 4k + 3}\), then determine whether the series converges. If it converges, find its sum.
+Find a closed form for \(s_n\) for \(\displaystyle\sum_{k=1}^{\infty} \frac{2}{k^{2} + 6k + 8}\), then determine whether the series converges. If it converges, find its sum.
 \begin{formbox}
 \textbf{Partial fractions, distinct factors (7.5):}\ \ $\dfrac{P(x)}{(x-a)(x-b)}=\dfrac{A}{x-a}+\dfrac{B}{x-b}$\par
 \textbf{Telescoping series (9.3):}\ \ $\displaystyle\sum_{k=1}^{\infty}a_k=\lim_{n\to\infty}s_n,\qquad s_n=a_1+a_2+\cdots+a_n$\par
 \end{formbox}
-Factor and use partial fractions: \(k^2 + 4k + 3 = (k+1)(k+3)\), and \[
-\frac{2}{(k+1)(k+3)} = \frac{A}{k+1} + \frac{B}{k+3} \;\Longrightarrow\; 2 = A(k+3) + B(k+1).
-\] \(k = -1\): \(2 = 2A\), so \(A = 1\). \(\quad k = -3\): \(2 = -2B\), so \(B = -1\). Then \[
+Factor and use partial fractions: \(k^2 + 6k + 8 = (k+2)(k+4)\), and \[
+\frac{2}{(k+2)(k+4)} = \frac{A}{k+2} + \frac{B}{k+4} \;\Longrightarrow\; 2 = A(k+4) + B(k+2).
+\] \(k = -2\): \(2 = 2A\), so \(A = 1\). \(\quad k = -4\): \(2 = -2B\), so \(B = -1\). Then \[
 \begin{aligned}
-s_n &= \sum_{k=1}^{n} \left( \frac{1}{k+1} - \frac{1}{k+3} \right)\\
-&= \left(\frac12 - \frac14\right) + \left(\frac13 - \frac15\right) + \left(\frac14 - \frac16\right) + \cdots + \left(\frac1{n} - \frac1{n+2}\right) + \left(\frac1{n+1} - \frac1{n+3}\right).
+s_n &= \sum_{k=1}^{n} \left( \frac{1}{k+2} - \frac{1}{k+4} \right)\\
+&= \left(\frac13 - \frac15\right) + \left(\frac14 - \frac16\right) + \left(\frac15 - \frac17\right) + \cdots + \left(\frac1{n+1} - \frac1{n+3}\right) + \left(\frac1{n+2} - \frac1{n+4}\right).
 \end{aligned}
 \] Everything cancels except the first two positive terms and the last two negative terms: \[
-s_n = \frac12 + \frac13 - \frac{1}{n+2} - \frac{1}{n+3} = \frac56 - \frac{1}{n+2} - \frac{1}{n+3}.
-\] Then \(\displaystyle\lim_{n\to+\infty} s_n = \frac56 - 0 - 0 = \frac56\).
+s_n = \frac13 + \frac14 - \frac{1}{n+3} - \frac{1}{n+4} = \frac{7}{12} - \frac{1}{n+3} - \frac{1}{n+4}.
+\] Then \(\displaystyle\lim_{n\to+\infty} s_n = \frac{7}{12} - 0 - 0 = \frac{7}{12}\).
 
-\textbf{Answer:} \(s_n = \dfrac56 - \dfrac{1}{n+2} - \dfrac{1}{n+3}\); the series converges, sum \(= \dfrac56\).
+\textbf{Answer:} \(s_n = \dfrac{7}{12} - \dfrac{1}{n+3} - \dfrac{1}{n+4}\); the series converges, sum \(= \dfrac{7}{12}\).
 \par\medskip\noindent{\color{pr}\large\textbf{Problem 15}}\quad\textbf{(Section 9.4: $p$-series)}\par\nopagebreak
 Identify \(p\) and determine whether each series converges: \[
-\text{(a)}\ \sum_{k=1}^{\infty} \frac{1}{\sqrt[3]{k^{2}}} \qquad \text{(b)}\ \sum_{k=1}^{\infty} \frac{\sqrt{k}}{k^{2}} \qquad \text{(c)}\ \sum_{k=1}^{\infty} \frac{1}{\sqrt{k}\,\sqrt[3]{k}}
+\text{(a)}\ \sum_{k=1}^{\infty} \frac{1}{\sqrt[3]{k^{4}}} \qquad \text{(b)}\ \sum_{k=1}^{\infty} \frac{\sqrt{k}}{k} \qquad \text{(c)}\ \sum_{k=1}^{\infty} \frac{1}{\sqrt{k}\,\sqrt[4]{k}}
 \]
 \begin{formbox}
 \textbf{$p$-series test (9.4):}\ \ $\displaystyle\sum_{k=1}^{\infty}\frac{1}{k^{p}}\ \text{converges if }p>1,\ \text{diverges if }p\le1$\par
@@ -388,37 +381,37 @@ Recall: \(\sum \dfrac{1}{k^p}\) converges if \(p > 1\) and diverges if \(p \le 1
 \begin{enumerate}
 \def\labelenumi{(\alph{enumi})}
 \item
-  \(\dfrac{1}{\sqrt[3]{k^{2}}} = \dfrac{1}{k^{2/3}}\), so \(p = \dfrac23 \le 1\): \textbf{diverges}.
+  \(\dfrac{1}{\sqrt[3]{k^{4}}} = \dfrac{1}{k^{4/3}}\), so \(p = \dfrac43 > 1\): \textbf{converges}.
 \item
-  \(\dfrac{\sqrt{k}}{k^{2}} = \dfrac{k^{1/2}}{k^{2}} = \dfrac{1}{k^{2 - 1/2}} = \dfrac{1}{k^{3/2}}\), so \(p = \dfrac32 > 1\): \textbf{converges}.
+  \(\dfrac{\sqrt{k}}{k} = \dfrac{k^{1/2}}{k} = \dfrac{1}{k^{1 - 1/2}} = \dfrac{1}{k^{1/2}}\), so \(p = \dfrac12 \le 1\): \textbf{diverges}.
 \item
-  \(\dfrac{1}{k^{1/2}\cdot k^{1/3}} = \dfrac{1}{k^{1/2 + 1/3}} = \dfrac{1}{k^{5/6}}\), so \(p = \dfrac56 \le 1\): \textbf{diverges}.
+  \(\dfrac{1}{k^{1/2}\cdot k^{1/4}} = \dfrac{1}{k^{1/2 + 1/4}} = \dfrac{1}{k^{3/4}}\), so \(p = \dfrac34 \le 1\): \textbf{diverges}.
 \end{enumerate}
 \par\medskip\noindent{\color{pr}\large\textbf{Problem 16}}\quad\textbf{(Section 9.7: Taylor polynomials)}\par\nopagebreak
-Find the first four Taylor polynomials for \(f(x) = \dfrac{1}{x}\) about \(x = 2\).
+Find the first four Taylor polynomials for \(f(x) = \dfrac{1}{x}\) about \(x = 3\).
 \begin{formbox}
 \textbf{Taylor polynomial (9.7):}\ \ $p_n(x)=\displaystyle\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^{k}\qquad(x_0=0:\ \text{Maclaurin})$\par
 \textbf{Power rule:}\ \ $\dfrac{d}{dx}x^{r}=r\,x^{r-1},\qquad \displaystyle\int x^{r}\,dx=\frac{x^{r+1}}{r+1}+C\ \ (r\ne-1)$\par
 \end{formbox}
 \begin{longtable}[]{@{}ccc@{}}
 \toprule\noalign{}
-\(k\) & \(f^{(k)}(x)\) & \(f^{(k)}(2)\) \\
+\(k\) & \(f^{(k)}(x)\) & \(f^{(k)}(3)\) \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-0 & \(x^{-1}\) & \(\frac12\) \\
-1 & \(-x^{-2}\) & \(-\frac14\) \\
-2 & \(2x^{-3}\) & \(\frac14\) \\
-3 & \(-6x^{-4}\) & \(-\frac38\) \\
+0 & \(x^{-1}\) & \(\frac13\) \\
+1 & \(-x^{-2}\) & \(-\frac19\) \\
+2 & \(2x^{-3}\) & \(\frac{2}{27}\) \\
+3 & \(-6x^{-4}\) & \(-\frac{2}{27}\) \\
 \end{longtable}
 
-Substituting into \(p_n(x) = \displaystyle\sum_{k=0}^{n} \frac{f^{(k)}(2)}{k!}(x-2)^k\): \[
+Substituting into \(p_n(x) = \displaystyle\sum_{k=0}^{n} \frac{f^{(k)}(3)}{k!}(x-3)^k\): \[
 \begin{aligned}
-p_0(x) &= \tfrac12\\
-p_1(x) &= \tfrac12 - \tfrac14(x-2)\\
-p_2(x) &= \tfrac12 - \tfrac14(x-2) + \frac{1/4}{2!}(x-2)^2 = \tfrac12 - \tfrac14(x-2) + \tfrac18(x-2)^2\\
-p_3(x) &= \tfrac12 - \tfrac14(x-2) + \tfrac18(x-2)^2 + \frac{-3/8}{3!}(x-2)^3 = \tfrac12 - \tfrac14(x-2) + \tfrac18(x-2)^2 - \tfrac1{16}(x-2)^3
+p_0(x) &= \tfrac13\\
+p_1(x) &= \tfrac13 - \tfrac19(x-3)\\
+p_2(x) &= \tfrac13 - \tfrac19(x-3) + \frac{2/27}{2!}(x-3)^2 = \tfrac13 - \tfrac19(x-3) + \tfrac1{27}(x-3)^2\\
+p_3(x) &= \tfrac13 - \tfrac19(x-3) + \tfrac1{27}(x-3)^2 + \frac{-2/27}{3!}(x-3)^3 = \tfrac13 - \tfrac19(x-3) + \tfrac1{27}(x-3)^2 - \tfrac1{81}(x-3)^3
 \end{aligned}
 \]
 
