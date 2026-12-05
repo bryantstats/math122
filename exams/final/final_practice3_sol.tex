@@ -1,0 +1,473 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{array,booktabs,enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,lastpage}
+\definecolor{pr}{RGB}{30,90,160}
+\definecolor{fbg}{RGB}{238,244,252}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[R]{\small Page \thepage\ of \pageref{LastPage}}\fancyfoot[L]{\small MATH 122 \textperiodcentered\ Final Exam Practice 3 --- Solutions}
+\newcommand{\st}[2]{\par\smallskip\noindent{\color{pr}\textbf{Step #1.}}\ \textbf{#2}\ }
+\newcommand{\pt}[1]{\par\smallskip\noindent\textbf{(#1)}\ }
+\newtcolorbox{formbox}{colback=fbg,colframe=pr,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt,fonttitle=\bfseries\small,title=Formulas used}
+\usepackage{longtable,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}
+\begin{center}{\LARGE\bfseries MATH 122 Final Exam Practice 3 --- Solutions}\\[4pt]{\large Final Exam: Saturday, Dec.\ 12, 12:00pm}\end{center}
+Each solution starts with a box listing the \textbf{formulas used}, then the steps. Final answers are boxed; decimals are rounded to 5 places.
+
+\section*{Part I: Exam 1 review}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 1}}\quad\textbf{(Section 5.4: Length of a plane curve)}\par\nopagebreak
+{\small\itshape From Exam 1, Problem 1.}\par
+Find the exact arc length of the curve \[ y = \frac{2}{3}x^{3/2} + 2026 \] over the interval from \(x = 0\) to \(x = 1\).
+\begin{formbox}
+\textbf{Arc length (5.4):}\ \ $L=\displaystyle\int_a^b\sqrt{1+\left(\frac{dy}{dx}\right)^2}\,dx$\par
+\textbf{Power rule:}\ \ $\dfrac{d}{dx}x^{r}=r\,x^{r-1},\qquad \displaystyle\int x^{r}\,dx=\frac{x^{r+1}}{r+1}+C\ \ (r\ne-1)$\par
+\textbf{$u$-substitution:}\ \ $\displaystyle\int_a^b f(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du\quad(\text{change the limits})$\par
+\end{formbox}
+\begin{itemize}
+\tightlist
+\item
+  The formula for arc length is \[L=\int_a^b\sqrt{1+\left(\frac{dy}{dx}\right)^2}dx\]
+\item
+  Calculate the derivative of the given function: \[\frac{dy}{dx}=\frac{2}{3}\cdot\frac{3}{2}x^{1/2}=\sqrt{x}\]
+\item
+  Square the derivative: \[\left(\frac{dy}{dx}\right)^2=(\sqrt{x})^2=x\]
+\item
+  Set up the integral with the given bounds: \[L=\int_0^1\sqrt{1+x}dx\]
+\item
+  Evaluate using the substitution \(u=1+x\) and \(du=dx\): \[L=\left[\frac{2}{3}(1+x)^{3/2}\right]_0^1=\frac{2}{3}(2^{3/2}-1)\]
+\item
+  Exact answer: \[\frac{2}{3}(2\sqrt{2}-1)\]
+\item
+  \textbf{Decimal answer: 1.21895}
+\end{itemize}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 2}}\quad\textbf{(Section 6.5: L'H\^opital's Rule, $0/0$)}\par\nopagebreak
+{\small\itshape From Exam 1, Problem 2.}\par
+Find the limit: \[ \lim_{x \to 0} \frac{2^x - 1}{\sin 2x} \]
+\begin{formbox}
+\textbf{L'H\^opital's Rule (6.5):}\ \ $\text{If }\lim\frac{f(x)}{g(x)}\text{ has the form }\frac00\text{ or }\frac{\infty}{\infty},\ \text{then }\lim\frac{f(x)}{g(x)}=\lim\frac{f'(x)}{g'(x)}$\par
+\textbf{Derivative of $a^x$:}\ \ $\dfrac{d}{dx}a^{x}=a^{x}\ln a$\par
+\textbf{Derivatives of $\sin$ and $\cos$:}\ \ $\dfrac{d}{dx}\sin x=\cos x,\qquad \dfrac{d}{dx}\cos x=-\sin x$\par
+\end{formbox}
+\begin{itemize}
+\tightlist
+\item
+  Substituting \(x=0\) yields the indeterminate form \(\frac{0}{0}\).
+\item
+  Apply L'Hôpital's Rule by taking the derivative of the numerator and the denominator: \[\lim_{x\rightarrow0}\frac{2^x\ln(2)}{2\cos(2x)}\]
+\item
+  Evaluate the limit as \(x\rightarrow0\): \[\frac{2^0\ln(2)}{2\cos(0)}\]
+\item
+  Exact answer: \[\frac{\ln(2)}{2}\]
+\item
+  \textbf{Decimal answer: 0.34657}
+\end{itemize}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 3}}\quad\textbf{(Section 6.5: L'H\^opital's Rule, $\infty/\infty$)}\par\nopagebreak
+{\small\itshape From Exam 1, Problem 3.}\par
+Find the limit: \[ \lim_{x \to +\infty} x^2 2^{-3x} \]
+\begin{formbox}
+\textbf{L'H\^opital's Rule (6.5):}\ \ $\text{If }\lim\frac{f(x)}{g(x)}\text{ has the form }\frac00\text{ or }\frac{\infty}{\infty},\ \text{then }\lim\frac{f(x)}{g(x)}=\lim\frac{f'(x)}{g'(x)}$\par
+\textbf{Derivative of $a^x$:}\ \ $\dfrac{d}{dx}a^{x}=a^{x}\ln a$\par
+\end{formbox}
+\begin{itemize}
+\tightlist
+\item
+  Rewrite the expression as a fraction: \[\lim_{x\rightarrow+\infty}\frac{x^2}{2^{3x}}\]
+\item
+  This yields the indeterminate form \(\frac{\infty}{\infty}\), so apply L'Hôpital's Rule: \[\lim_{x\rightarrow+\infty}\frac{2x}{3\cdot2^{3x}\ln(2)}\]
+\item
+  Apply L'Hôpital's Rule a second time for the remaining \(\frac{\infty}{\infty}\) form: \[\lim_{x\rightarrow+\infty}\frac{2}{9\cdot2^{3x}(\ln(2))^2}\]
+\item
+  As \(x\rightarrow\infty\), the denominator grows without bound while the numerator is constant.
+\item
+  \textbf{Decimal answer: 0}
+\end{itemize}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 4}}\quad\textbf{(Section 6.7: Inverse trig functions with $u$-substitution)}\par\nopagebreak
+{\small\itshape From Exam 1, Problem 9.}\par
+Evaluate the definite integral: \[ \int_{0}^{1} \frac{\left(\sin^{-1}x\right)^4}{\sqrt{1 - x^2}} \, dx \]
+\begin{formbox}
+\textbf{Derivative of $\sin^{-1}x$ (6.7):}\ \ $\dfrac{d}{dx}\sin^{-1}x=\dfrac{1}{\sqrt{1-x^{2}}}$\par
+\textbf{$u$-substitution:}\ \ $\displaystyle\int_a^b f(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du\quad(\text{change the limits})$\par
+\textbf{Power rule:}\ \ $\dfrac{d}{dx}x^{r}=r\,x^{r-1},\qquad \displaystyle\int x^{r}\,dx=\frac{x^{r+1}}{r+1}+C\ \ (r\ne-1)$\par
+\end{formbox}
+\begin{itemize}
+\tightlist
+\item
+  Let \(u=\sin^{-1}(x)\), which makes \(du=\frac{dx}{\sqrt{1-x^2}}\).
+\item
+  Determine new limits: When \(x=0\), \(u=0\). When \(x=1\), \(u=\frac{\pi}{2}\).
+\item
+  Evaluate the new integral: \[\int_{0}^{\pi/2}u^4du=\left[\frac{u^5}{5}\right]_{0}^{\pi/2}\]
+\item
+  Exact answer: \[\frac{(\pi/2)^5}{5}=\frac{\pi^5}{160}\]
+\item
+  \textbf{Decimal answer: 1.91262}
+\end{itemize}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 5}}\quad\textbf{(Section 6.7: Integrals giving $\tan^{-1}$)}\par\nopagebreak
+{\small\itshape From Exam 1, Problem 10.}\par
+Evaluate the integral: \[ \int \frac{e^{2x}}{1 + e^{4x}} \, dx \]
+\begin{formbox}
+\textbf{Integral giving $\tan^{-1}$ (6.7):}\ \ $\displaystyle\int\frac{du}{1+u^{2}}=\tan^{-1}u+C$\par
+\textbf{$u$-substitution:}\ \ $\displaystyle\int_a^b f(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du\quad(\text{change the limits})$\par
+\end{formbox}
+\begin{itemize}
+\tightlist
+\item
+  Rewrite to identify the substitution: \[\int\frac{e^{2x}}{1+(e^{2x})^2}dx\]
+\item
+  Let \(u=e^{2x}\), yielding \(du=2e^{2x}dx\), or \(e^{2x}dx=\frac{du}{2}\).
+\item
+  Substitute and integrate: \[\frac{1}{2}\int\frac{du}{1+u^2}=\frac{1}{2}\tan^{-1}(u)+C\]
+\item
+  \textbf{Answer:} \[\frac{1}{2}\tan^{-1}(e^{2x})+C\].
+\end{itemize}
+
+\section*{Part II: Exam 2 review}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 6}}\quad\textbf{(Section 7.2: Integration by parts)}\par\nopagebreak
+{\small\itshape From Exam 2 Practice 3, Problem 1.}\par
+Evaluate \[I = \int x^4 \ln x \, dx\]
+\begin{formbox}
+\textbf{Integration by parts (7.2):}\ \ $\displaystyle\int u\,dv=uv-\int v\,du,\qquad \int_a^b u\,dv=\big[uv\big]_a^b-\int_a^b v\,du$\par
+\textbf{LIATE (choosing $u$):}\ \ $\text{Logarithmic, Inverse trig, Algebraic, Trig, Exponential}$\par
+\textbf{Power rule:}\ \ $\dfrac{d}{dx}x^{r}=r\,x^{r-1},\qquad \displaystyle\int x^{r}\,dx=\frac{x^{r+1}}{r+1}+C\ \ (r\ne-1)$\par
+\end{formbox}
+\textbf{Choosing \(u\) with LIATE} (Logarithmic, Inverse trig, Algebraic, Trigonometric, Exponential): pick \(u\) as the function whose type comes first in the list. Here \(\ln x\) is \textbf{L}ogarithmic and \(x^4\) is \textbf{A}lgebraic, so L comes first and \(u = \ln x\).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1304}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{L}ogarithmic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{I}nverse trig
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{A}lgebraic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{T}rigonometric
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{E}xponential
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Function & \(\ln x\) & & \(x^4\) & & \\
+Role & \(u\) & & \(dv\) & & \\
+\end{longtable}
+
+\(u = \ln x,\ dv = x^4\,dx \Rightarrow du = \frac{1}{x}dx,\ v = \frac{x^5}{5}\)
+
+Apply \(\int u\,dv = uv - \int v\,du\): \[= \frac{x^5}{5}\ln x - \int \frac{x^5}{5}\cdot\frac{1}{x}\,dx = \frac{x^5}{5}\ln x - \int \frac{x^4}{5}\,dx = \frac{x^5}{5}\ln x - \frac{x^5}{25} + C\]
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 7}}\quad\textbf{(Section 7.2: Integration by parts, tabular method)}\par\nopagebreak
+{\small\itshape From Exam 2 Practice 3, Problem 2.}\par
+Evaluate \[I = \int x^3 e^{2x} \, dx\]
+\begin{formbox}
+\textbf{Integration by parts (7.2):}\ \ $\displaystyle\int u\,dv=uv-\int v\,du,\qquad \int_a^b u\,dv=\big[uv\big]_a^b-\int_a^b v\,du$\par
+\textbf{Tabular method (7.2):}\ \ $\text{$u$ = polynomial: differentiate to 0, integrate $dv$; signs }+,-,+,\dots$\par
+\end{formbox}
+Integrating by parts once only lowers \(x^3\) to \(x^2\), so we would need three rounds. The \textbf{tabular method} does all of them at once.
+
+\textbf{Set up the table.} In the \(D\) column, differentiate \(u = x^3\) until it reaches \(0\). In the \(I\) column, integrate \(dv = e^{2x}\,dx\) the same number of times. Attach alternating signs \(+, -, +, -, \dots\) to the \(D\) column.
+
+\begin{longtable}[]{@{}ccc@{}}
+\toprule\noalign{}
+Sign & \(D\) (differentiate \(x^3\)) & \(I\) (integrate \(e^{2x}\)) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(+\) & \(x^3\) & \(e^{2x}\) \\
+\(-\) & \(3x^2\) & \(\frac{1}{2}e^{2x}\) \\
+\(+\) & \(6x\) & \(\frac{1}{4}e^{2x}\) \\
+\(-\) & \(6\) & \(\frac{1}{8}e^{2x}\) \\
+& \(0\) & \(\frac{1}{16}e^{2x}\) \\
+\end{longtable}
+
+\textbf{Multiply along the diagonals.} Each entry in the \(D\) column, with its sign, is multiplied by the \(I\) entry one row below it:
+
+\begin{itemize}
+\tightlist
+\item
+  \((+)\;x^3 \cdot \frac{1}{2}e^{2x} = \frac{1}{2}x^3e^{2x}\)
+\item
+  \((-)\;3x^2 \cdot \frac{1}{4}e^{2x} = -\frac{3}{4}x^2e^{2x}\)
+\item
+  \((+)\;6x \cdot \frac{1}{8}e^{2x} = \frac{3}{4}xe^{2x}\)
+\item
+  \((-)\;6 \cdot \frac{1}{16}e^{2x} = -\frac{3}{8}e^{2x}\)
+\end{itemize}
+
+We stop when the \(D\) column hits \(0\), so no integral is left over.
+
+\textbf{Add the products:} \[\int x^3 e^{2x}\,dx = e^{2x}\left(\frac{x^3}{2} - \frac{3x^2}{4} + \frac{3x}{4} - \frac{3}{8}\right) + C\]
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 8}}\quad\textbf{(Section 7.2: Integration by parts, definite integral)}\par\nopagebreak
+{\small\itshape From Exam 2 Practice 3, Problem 4.}\par
+Evaluate the definite integral \[\int_1^e \frac{\ln x}{x^2} \, dx\]
+\begin{formbox}
+\textbf{Integration by parts (7.2):}\ \ $\displaystyle\int u\,dv=uv-\int v\,du,\qquad \int_a^b u\,dv=\big[uv\big]_a^b-\int_a^b v\,du$\par
+\textbf{LIATE (choosing $u$):}\ \ $\text{Logarithmic, Inverse trig, Algebraic, Trig, Exponential}$\par
+\textbf{Power rule:}\ \ $\dfrac{d}{dx}x^{r}=r\,x^{r-1},\qquad \displaystyle\int x^{r}\,dx=\frac{x^{r+1}}{r+1}+C\ \ (r\ne-1)$\par
+\end{formbox}
+\textbf{Choosing \(u\) with LIATE:} write the integrand as \(\ln x \cdot x^{-2}\). Here \(\ln x\) is \textbf{L}ogarithmic and \(x^{-2}\) is \textbf{A}lgebraic, so L comes first and \(u = \ln x\).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1304}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{L}ogarithmic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{I}nverse trig
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{A}lgebraic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{T}rigonometric
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{E}xponential
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Function & \(\ln x\) & & \(x^{-2}\) & & \\
+Role & \(u\) & & \(dv\) & & \\
+\end{longtable}
+
+\(u = \ln x,\ dv = x^{-2}\,dx \Rightarrow du = \frac{1}{x}dx,\ v = -\frac{1}{x}\)
+
+Apply \(\int_a^b u\,dv = \big[uv\big]_a^b - \int_a^b v\,du\): \[= \left[-\frac{\ln x}{x}\right]_1^e + \int_1^e \frac{1}{x^2}\,dx = \left[-\frac{\ln x}{x} - \frac{1}{x}\right]_1^e\]
+
+Evaluate, using \(\ln e = 1\) and \(\ln 1 = 0\): \[= \left(-\frac{1}{e} - \frac{1}{e}\right) - \left(0 - 1\right) = 1 - \frac{2}{e}\]
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 9}}\quad\textbf{(Section 7.3: Powers of sine and cosine)}\par\nopagebreak
+{\small\itshape From Exam 2 Practice 3, Problem 6.}\par
+Evaluate \[I = \int \sin^4 x \cos^3 x \, dx\]
+\begin{formbox}
+\textbf{Pythagorean identity (7.3):}\ \ $\sin^{2}x+\cos^{2}x=1$\par
+\textbf{Odd-power rule (7.3):}\ \ $\textstyle\int\sin^m x\cos^n x\,dx:\ n\text{ odd}\Rightarrow u=\sin x;\ \ m\text{ odd}\Rightarrow u=\cos x$\par
+\textbf{Power rule:}\ \ $\dfrac{d}{dx}x^{r}=r\,x^{r-1},\qquad \displaystyle\int x^{r}\,dx=\frac{x^{r+1}}{r+1}+C\ \ (r\ne-1)$\par
+\end{formbox}
+This is \(\int \sin^m x\cos^n x\,dx\) with \(m = 4\) and \(n = 3\). In the table \textbf{Integrating Products of Sines and Cosines}, \(n\) is odd, so we follow the \textbf{``\(n\) odd''} row:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\(\int \sin^m x\cos^n x\,dx\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Procedure
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Relevant identity
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(n\) odd & Split off a factor of \(\cos x\). Apply the relevant identity. Make the substitution \(u = \sin x\). & \(\cos^2 x = 1 - \sin^2 x\) \\
+\end{longtable}
+
+\textbf{Split off a factor of \(\cos x\):} \[\int \sin^4 x\cos^3 x\,dx = \int \sin^4 x\cos^2 x\,\cos x\,dx\]
+
+\textbf{Apply the identity} \(\cos^2 x = 1 - \sin^2 x\): \[= \int \sin^4 x\,(1-\sin^2 x)\,\cos x\,dx\]
+
+\textbf{Substitute} \(u = \sin x\), \(du = \cos x\,dx\): \[= \int u^4(1-u^2)\,du = \int (u^4 - u^6)\,du = \frac{u^5}{5} - \frac{u^7}{7} + C\]
+
+\[= \frac{\sin^5 x}{5} - \frac{\sin^7 x}{7} + C\]
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 10}}\quad\textbf{(Section 7.3: Product-to-sum)}\par\nopagebreak
+{\small\itshape From Exam 2 Practice 3, Problem 7.}\par
+Evaluate \[I = \int \sin 5x \sin 2x \, dx\]
+\begin{formbox}
+\textbf{Product-to-sum (7.3):}\ \ $\sin A\cos B=\tfrac12\big[\sin(A-B)+\sin(A+B)\big],\ \ \sin A\sin B=\tfrac12\big[\cos(A-B)-\cos(A+B)\big]$\par
+\textbf{Basic trig integrals:}\ \ $\displaystyle\int\sin ax\,dx=-\frac{\cos ax}{a}+C,\qquad \int\cos ax\,dx=\frac{\sin ax}{a}+C$\par
+\end{formbox}
+Use the \textbf{product-to-sum identities}:
+
+\[\sin A\cos B = \frac{1}{2}\big[\sin(A-B) + \sin(A+B)\big]\] \[\sin A\sin B = \frac{1}{2}\big[\cos(A-B) - \cos(A+B)\big]\] \[\cos A\cos B = \frac{1}{2}\big[\cos(A-B) + \cos(A+B)\big]\]
+
+Here we have \(\sin 5x\sin 2x\), so use the second identity with \(A = 5x\), \(B = 2x\): \[\sin 5x\sin 2x = \frac{1}{2}\big[\cos 3x - \cos 7x\big]\]
+
+Recall the basic integrals (for \(a \neq 0\)): \[\int \sin(ax)\,dx = -\frac{1}{a}\cos(ax) + C \qquad \int \cos(ax)\,dx = \frac{1}{a}\sin(ax) + C\]
+
+Integrate term by term: \[\int \sin 5x\sin 2x\,dx = \frac{1}{2}\int (\cos 3x - \cos 7x)\,dx = \frac{1}{6}\sin 3x - \frac{1}{14}\sin 7x + C\]
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 11}}\quad\textbf{(Section 7.5: Partial fractions, distinct linear factors)}\par\nopagebreak
+{\small\itshape From Exam 2 Practice 3, Problem 9.}\par
+Evaluate \[\int \frac{5}{(x+1)(3x-2)} \, dx\]
+\begin{formbox}
+\textbf{Partial fractions, distinct factors (7.5):}\ \ $\dfrac{P(x)}{(x-a)(x-b)}=\dfrac{A}{x-a}+\dfrac{B}{x-b}$\par
+\textbf{Integral of $1/(ax+b)$:}\ \ $\displaystyle\int\frac{dx}{ax+b}=\frac1a\ln|ax+b|+C$\par
+\end{formbox}
+\textbf{Set up the partial fractions} with unknowns \(A\) and \(B\): \[\frac{5}{(x+1)(3x-2)} = \frac{A}{x+1} + \frac{B}{3x-2}\]
+
+\textbf{Clear denominators} by multiplying both sides by \((x+1)(3x-2)\): \[5 = A(3x-2) + B(x+1)\]
+
+\textbf{Solve for \(A\) and \(B\).} Expand and match coefficients: \[5 = (3A + B)\,x + (-2A + B)\]
+
+\[\begin{cases} 3A + B = 0 & (\text{coefficient of } x)\\ -2A + B = 5 & (\text{constant term}) \end{cases}\]
+
+From the first equation, \(B = -3A\). Substitute into the second: \(-2A - 3A = 5\), so \(A = -1\) and \(B = 3\).
+
+\emph{Check by plugging in roots:} \(x = -1\) gives \(5 = -5A \Rightarrow A = -1\); \(x = \tfrac{2}{3}\) gives \(5 = \tfrac{5}{3}B \Rightarrow B = 3\). \(\checkmark\)
+
+\textbf{Integrate} (remember \(\int \frac{dx}{ax+b} = \frac{1}{a}\ln|ax+b|\)): \[\int \left(\frac{-1}{x+1} + \frac{3}{3x-2}\right)dx = -\ln|x+1| + 3\cdot\frac{1}{3}\ln|3x-2| + C\]
+
+\[= \ln|3x-2| - \ln|x+1| + C = \ln\left|\frac{3x-2}{x+1}\right| + C\]
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 12}}\quad\textbf{(Section 7.5: Partial fractions, repeated linear factor)}\par\nopagebreak
+{\small\itshape From Exam 2 Practice 3, Problem 10.}\par
+Evaluate \[\int \frac{16}{x^2(x-4)} \, dx\]
+\begin{formbox}
+\textbf{Partial fractions, repeated factor (7.5):}\ \ $\dfrac{P(x)}{x^{2}(x-a)}=\dfrac{A}{x}+\dfrac{B}{x^{2}}+\dfrac{C}{x-a}$\par
+\textbf{Integral of $1/(ax+b)$:}\ \ $\displaystyle\int\frac{dx}{ax+b}=\frac1a\ln|ax+b|+C$\par
+\textbf{Power rule:}\ \ $\dfrac{d}{dx}x^{r}=r\,x^{r-1},\qquad \displaystyle\int x^{r}\,dx=\frac{x^{r+1}}{r+1}+C\ \ (r\ne-1)$\par
+\end{formbox}
+\textbf{Set up the partial fractions} with unknowns \(A\), \(B\) and \(C\). The repeated factor \(x^2\) needs a term for each power: \[\frac{16}{x^2(x-4)} = \frac{A}{x} + \frac{B}{x^2} + \frac{C}{x-4}\]
+
+\textbf{Clear denominators} by multiplying both sides by \(x^2(x-4)\): \[16 = Ax(x-4) + B(x-4) + Cx^2\]
+
+\textbf{Solve for \(A\), \(B\) and \(C\).} Expand and match coefficients: \[16 = A(x^2 - 4x) + B(x - 4) + Cx^2\] \[16 = (A + C)\,x^2 + (-4A + B)\,x - 4B\]
+
+\[\begin{cases} A + C = 0 & (\text{coefficient of } x^2)\\ -4A + B = 0 & (\text{coefficient of } x)\\ -4B = 16 & (\text{constant term}) \end{cases}\]
+
+From the third equation, \(B = -4\). The second equation gives \(-4A = 4\), so \(A = -1\). The first equation gives \(C = -A = 1\).
+
+\emph{Check by plugging in roots:} \(x = 0\) gives \(16 = -4B \Rightarrow B = -4\); \(x = 4\) gives \(16 = 16C \Rightarrow C = 1\). \(\checkmark\)
+
+\textbf{Integrate} each term, using \(\int x^{-2}\,dx = -x^{-1}\): \[\int \left(\frac{-1}{x} + \frac{-4}{x^2} + \frac{1}{x-4}\right)dx\]
+
+\[\int \frac{16}{x^2(x-4)}\,dx = -\ln|x| + \frac{4}{x} + \ln|x-4| + C = \ln\left|\frac{x-4}{x}\right| + \frac{4}{x} + C\]
+
+\section*{Part III: Exam 3 review}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 13}}\quad\textbf{(Section 9.3: Geometric series)}\par\nopagebreak
+{\small\itshape From Exam 3 Practice 3, Problem 7.}\par
+Determine whether \(\displaystyle\sum_{k=1}^{\infty} \frac{3^{k}}{2^{k+1}} = \frac{3}{4} + \frac{9}{8} + \frac{27}{16} + \cdots\) converges. If it converges, find its sum.
+\begin{formbox}
+\textbf{Geometric series (9.3):}\ \ $\displaystyle\sum_{k=0}^{\infty}ar^{k}=\frac{a}{1-r}\ \text{ if }|r|<1\ (a=\text{first term});\ \text{diverges if }|r|\ge1$\par
+\end{formbox}
+The first term (\(k = 1\)) is \(a = \dfrac34\). Each term is the previous one times \(r = \dfrac32\) (check: \(\dfrac34 \cdot \dfrac32 = \dfrac98\)).
+
+Since \(|r| = \dfrac32 \ge 1\), the series diverges. (Also, the terms \(\dfrac{3^k}{2^{k+1}} = \dfrac12\left(\dfrac32\right)^k \to +\infty\), not \(0\).)
+
+\textbf{Answer:} diverges.
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 14}}\quad\textbf{(Section 9.3: Telescoping sums)}\par\nopagebreak
+{\small\itshape From Exam 3 Practice 3, Problem 8.}\par
+Find a closed form for \(s_n\) for \(\displaystyle\sum_{k=1}^{\infty} \ln\!\left(\frac{k}{k+1}\right)\), then determine whether the series converges. If it converges, find its sum.
+\begin{formbox}
+\textbf{Telescoping series (9.3):}\ \ $\displaystyle\sum_{k=1}^{\infty}a_k=\lim_{n\to\infty}s_n,\qquad s_n=a_1+a_2+\cdots+a_n$\par
+\textbf{Log rule:}\ \ $\ln\dfrac{a}{b}=\ln a-\ln b$\par
+\end{formbox}
+Use the log rule \(\ln\dfrac{a}{b} = \ln a - \ln b\): \[
+\ln\!\left(\frac{k}{k+1}\right) = \ln k - \ln(k+1).
+\] Then \[
+\begin{aligned}
+s_n &= \sum_{k=1}^{n} \left( \ln k - \ln(k+1) \right)\\
+&= (\ln 1 - \ln 2) + (\ln 2 - \ln 3) + (\ln 3 - \ln 4) + \cdots + (\ln n - \ln(n+1)).
+\end{aligned}
+\] Everything cancels except the first and last terms: \[
+s_n = \ln 1 - \ln(n+1) = -\ln(n+1).
+\] Then \(\displaystyle\lim_{n\to+\infty} s_n = \lim_{n\to+\infty} \left(-\ln(n+1)\right) = -\infty\).
+
+\textbf{Answer:} \(s_n = -\ln(n+1)\); the series diverges.
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 15}}\quad\textbf{(Section 9.4: $p$-series)}\par\nopagebreak
+{\small\itshape From Exam 3 Practice 3, Problem 9.}\par
+Identify \(p\) and determine whether each series converges: \[
+\text{(a)}\ \sum_{k=1}^{\infty} \frac{1}{k\sqrt{k}} \qquad \text{(b)}\ \sum_{k=1}^{\infty} \frac{\sqrt[4]{k}}{k} \qquad \text{(c)}\ \sum_{k=1}^{\infty} \frac{1}{\sqrt[5]{k^{6}}}
+\]
+\begin{formbox}
+\textbf{$p$-series test (9.4):}\ \ $\displaystyle\sum_{k=1}^{\infty}\frac{1}{k^{p}}\ \text{converges if }p>1,\ \text{diverges if }p\le1$\par
+\end{formbox}
+Recall: \(\sum \dfrac{1}{k^p}\) converges if \(p > 1\) and diverges if \(p \le 1\).
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  \(\dfrac{1}{k\cdot k^{1/2}} = \dfrac{1}{k^{3/2}}\), so \(p = \dfrac32 > 1\): \textbf{converges}.
+\item
+  \(\dfrac{k^{1/4}}{k} = \dfrac{1}{k^{1 - 1/4}} = \dfrac{1}{k^{3/4}}\), so \(p = \dfrac34 \le 1\): \textbf{diverges}.
+\item
+  \(\dfrac{1}{\sqrt[5]{k^{6}}} = \dfrac{1}{k^{6/5}}\), so \(p = \dfrac65 > 1\): \textbf{converges}.
+\end{enumerate}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 16}}\quad\textbf{(Section 9.7: Taylor polynomials)}\par\nopagebreak
+{\small\itshape From Exam 3 Practice 3, Problem 10.}\par
+Find the first four Taylor polynomials for \(f(x) = e^{2x}\) about \(x = 1\).
+\begin{formbox}
+\textbf{Taylor polynomial (9.7):}\ \ $p_n(x)=\displaystyle\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^{k}\qquad(x_0=0:\ \text{Maclaurin})$\par
+\textbf{Derivative of $e^{ax}$:}\ \ $\dfrac{d}{dx}e^{ax}=a\,e^{ax}$\par
+\end{formbox}
+By the chain rule, each derivative brings out another factor of \(2\):
+
+\begin{longtable}[]{@{}ccc@{}}
+\toprule\noalign{}
+\(k\) & \(f^{(k)}(x)\) & \(f^{(k)}(1)\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & \(e^{2x}\) & \(e^{2}\) \\
+1 & \(2e^{2x}\) & \(2e^{2}\) \\
+2 & \(4e^{2x}\) & \(4e^{2}\) \\
+3 & \(8e^{2x}\) & \(8e^{2}\) \\
+\end{longtable}
+
+Substituting into \(p_n(x) = \displaystyle\sum_{k=0}^{n} \frac{f^{(k)}(1)}{k!}(x-1)^k\): \[
+\begin{aligned}
+p_0(x) &= e^{2}\\
+p_1(x) &= e^{2} + 2e^{2}(x-1)\\
+p_2(x) &= e^{2} + 2e^{2}(x-1) + \frac{4e^{2}}{2!}(x-1)^2 = e^{2} + 2e^{2}(x-1) + 2e^{2}(x-1)^2\\
+p_3(x) &= e^{2} + 2e^{2}(x-1) + 2e^{2}(x-1)^2 + \frac{8e^{2}}{3!}(x-1)^3 = e^{2} + 2e^{2}(x-1) + 2e^{2}(x-1)^2 + \tfrac43 e^{2}(x-1)^3
+\end{aligned}
+\]
+
+\section*{Part IV: Approximating with Taylor and Maclaurin polynomials}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 17}}\quad\textbf{(Section 9.7: Approximating $e^{x}$ with a Maclaurin polynomial)}\par\nopagebreak
+Use a Maclaurin polynomial for $e^{x}$ to approximate $e$ to (a) two decimal-place accuracy; (b) four decimal-place accuracy.
+\begin{formbox}
+\textbf{Remainder Estimation Theorem (9.7):}\ \ $|f^{(n+1)}(t)|\le M\text{ between }x_0\text{ and }x\ \Rightarrow\ |R_n(x)|\le\dfrac{M}{(n+1)!}\,|x-x_0|^{n+1}$\par
+\textbf{Taylor polynomial (9.7):}\ \ $p_n(x)=\displaystyle\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^{k}\qquad(x_0=0:\ \text{Maclaurin})$\par
+\textbf{Tolerances:}\ \ two decimal places $\Rightarrow |R_n|\le 0.005$;\ \ four decimal places $\Rightarrow |R_n|\le 0.00005$\par
+\end{formbox}
+\st{1}{Set up.} We want $e=e^{1}$, so $f(x)=e^{x}$, $x=1$, $x_0=0$ (a Maclaurin polynomial), and the interval is $[0,1]$.
+\st{2}{Derivatives.} Every derivative of $e^{x}$ is $e^{x}$, so $f^{(k)}(x)=e^{x}$ and $f^{(k)}(0)=1$ for all $k$.
+\begin{center}\renewcommand{\arraystretch}{1.4}\begin{tabular}{c|c|c|c|c}
+$k$ & $f^{(k)}(x)$ & $f^{(k)}(0)$ & term $\dfrac{f^{(k)}(0)}{k!}(1)^k$ & bound $\dfrac{3}{k!}$ (when $k=n+1$)\\\hline
+0 & $e^{x}$ & $1$ & $1$ & -- \\
+1 & $e^{x}$ & $1$ & $1$ & $3.0000000$ \\
+2 & $e^{x}$ & $1$ & $\tfrac1{2}=0.5000000$ & $1.5000000$ \\
+3 & $e^{x}$ & $1$ & $\tfrac1{6}=0.1666667$ & $0.5000000$ \\
+4 & $e^{x}$ & $1$ & $\tfrac1{24}=0.0416667$ & $0.1250000$ \\
+5 & $e^{x}$ & $1$ & $\tfrac1{120}=0.0083333$ & $0.0250000$ \\
+6 & $e^{x}$ & $1$ & $\tfrac1{720}=0.0013889$ & $0.0041667$ \\
+7 & $e^{x}$ & $1$ & $\tfrac1{5040}=0.0001984$ & $0.0005952$ \\
+8 & $e^{x}$ & $1$ & $\tfrac1{40320}=0.0000248$ & $0.0000744$ \\
+9 & $e^{x}$ & $1$ & $\tfrac1{362880}=0.0000028$ & $0.0000083$ \\
+10 & $e^{x}$ & $1$ & $\tfrac1{3628800}=0.0000003$ & $0.0000008$ \\
+\end{tabular}\end{center}
+Thus \[P_n(x)=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots+\frac{x^n}{n!}\]
+\st{3}{Find $M$.} We need a bound for $f^{(n+1)}(t)=e^{t}$ on $[0,1]$. Since $e^{t}$ is increasing, its maximum occurs at $t=1$, so $e^{t}\le e$. We cannot use $M=e$, because $e$ is the very quantity we are trying to approximate; but since $e<3$, we take\[M=3.\]
+\st{4}{Remainder bound.} With $|x-x_0|=|1-0|=1$,
+\[|R_n(1)| \le \frac{3}{(n+1)!}\,(1)^{n+1}=\frac{3}{(n+1)!}.\]
+\st{5}{Table.} Use the last column of the table above.
+
+\pt{a} Tolerance $0.005$: $\dfrac{3}{(n+1)!}\le 0.005$, i.e.\ $(n+1)!\ge 600$. The bound for $k=5$ is $0.0250000$ (too large); for $k=6$ it is $0.0041667$. So $n+1=6$, i.e.\ $\boldsymbol{n=5}$.
+
+\pt{b} Tolerance $0.00005$: $\dfrac{3}{(n+1)!}\le 0.00005$, i.e.\ $(n+1)!\ge 60{,}000$. The bound for $k=8$ is $0.0000744$ (too large); for $k=9$ it is $0.0000083$. So $n+1=9$, i.e.\ $\boldsymbol{n=8}$.
+\st{6}{Compute.}
+\pt{a} $n=5$:\[e\approx 1+1+0.5000000+0.1666667+0.0416667+0.0083333=2.7166667\approx 2.72 .\]
+\pt{b} $n=8$:\[e\approx 1+1+\frac1{2!}+\frac1{3!}+\frac1{4!}+\frac1{5!}+\frac1{6!}+\frac1{7!}+\frac1{8!}=2.7182788\approx 2.7183 .\]
+\st{7}{Check.} A calculator gives $e\approx 2.7182818$, which rounds to $2.72$ and $2.7183$, in agreement with (a) and (b).
+
+\end{document}

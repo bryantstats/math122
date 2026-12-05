@@ -42,5 +42,5 @@ knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
 | 14 | 11/30 | 9.7. Maclaurin and Taylor Polynomials | [Note](notes/note21_annotated.pdf) |
 |  | 12/3 |  | [Interactive: Taylor Polynomial Explorer](demos/taylor_explorer.html) <br> [Examples & Practice: Remainder Estimation](class_work/remainder_estimation_examples.pdf), [Solutions](class_work/remainder_estimation_solutions.pdf) |
 | 15 | 12/7 |  |  |
-|  | 12/10 |  |  |
+|  | 12/10 | Final Exam's Review | [Practice 1](exams/final/final_practice1.pdf), [Solutions](exams/final/final_practice1_sol.pdf) <br> [Practice 2](exams/final/final_practice2.pdf), [Solutions](exams/final/final_practice2_sol.pdf) <br> [Practice 3](exams/final/final_practice3.pdf), [Solutions](exams/final/final_practice3_sol.pdf) <br> [Practice 4](exams/final/final_practice4.pdf), [Solutions](exams/final/final_practice4_sol.pdf) <br> [Formula Sheet](exams/final/final_formula_sheet.pdf) |
 | Final | Sat, Dec. 12 <br> 12:00pm | Final Exam |  |

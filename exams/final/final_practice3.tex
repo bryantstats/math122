@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{array,booktabs,enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,lastpage}
+\definecolor{pr}{RGB}{30,90,160}
+\definecolor{fbg}{RGB}{238,244,252}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[R]{\small Page \thepage\ of \pageref{LastPage}}\fancyfoot[L]{\small MATH 122 \textperiodcentered\ Final Exam Practice 3}
+\newcommand{\st}[2]{\par\smallskip\noindent{\color{pr}\textbf{Step #1.}}\ \textbf{#2}\ }
+\newtcolorbox{formbox}{colback=fbg,colframe=pr,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt,fonttitle=\bfseries\small,title=Formulas used}
+\usepackage{longtable,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}
+\begin{center}{\LARGE\bfseries MATH 122 Final Exam Practice 3}\\[4pt]{\large Final Exam: Saturday, Dec.\ 12, 12:00pm}\end{center}
+\textbf{Instructions.} This practice final has 17 problems, each modeled on an exam problem you have already seen. \textbf{Do any 16 problems.} Each problem is worth $100/16=6.25$ points, so 16 correct problems earn 100\%. You may use a calculator and the formula sheet on the actual final. Give an exact answer and a 5-decimal answer wherever a number comes out. Use radians unless told otherwise.
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{llll}\toprule
+Part & Modeled on & Sections & Problems\\\midrule
+I & Exam 1 & 5.4, 6.5, 6.7 & 1--5\\
+II & Exam 2 & 7.2, 7.3, 7.5 & 6--12\\
+III & Exam 3 & 9.3, 9.4, 9.7 & 13--16\\
+IV & Approximating with Taylor/Maclaurin polynomials & 9.7 & 17\\\bottomrule
+\end{tabular}\end{center}
+
+\section*{Part I: Exam 1 review}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 1}}\quad\textbf{(Section 5.4: Length of a plane curve)}\par\nopagebreak
+{\small\itshape From Exam 1, Problem 1.}\par
+{\small\itshape Formulas: Arc length (5.4), Power rule, $u$-substitution.}\par
+Find the exact arc length of the curve \[ y = \frac{2}{3}x^{3/2} + 2026 \] over the interval from \(x = 0\) to \(x = 1\).
+\vspace{1.1in}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 2}}\quad\textbf{(Section 6.5: L'H\^opital's Rule, $0/0$)}\par\nopagebreak
+{\small\itshape From Exam 1, Problem 2.}\par
+{\small\itshape Formulas: L'H\^opital's Rule (6.5), Derivative of $a^x$, Derivatives of $\sin$ and $\cos$.}\par
+Find the limit: \[ \lim_{x \to 0} \frac{2^x - 1}{\sin 2x} \]
+\vspace{1.1in}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 3}}\quad\textbf{(Section 6.5: L'H\^opital's Rule, $\infty/\infty$)}\par\nopagebreak
+{\small\itshape From Exam 1, Problem 3.}\par
+{\small\itshape Formulas: L'H\^opital's Rule (6.5), Derivative of $a^x$.}\par
+Find the limit: \[ \lim_{x \to +\infty} x^2 2^{-3x} \]
+\vspace{1.1in}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 4}}\quad\textbf{(Section 6.7: Inverse trig functions with $u$-substitution)}\par\nopagebreak
+{\small\itshape From Exam 1, Problem 9.}\par
+{\small\itshape Formulas: Derivative of $\sin^{-1}x$ (6.7), $u$-substitution, Power rule.}\par
+Evaluate the definite integral: \[ \int_{0}^{1} \frac{\left(\sin^{-1}x\right)^4}{\sqrt{1 - x^2}} \, dx \]
+\vspace{1.1in}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 5}}\quad\textbf{(Section 6.7: Integrals giving $\tan^{-1}$)}\par\nopagebreak
+{\small\itshape From Exam 1, Problem 10.}\par
+{\small\itshape Formulas: Integral giving $\tan^{-1}$ (6.7), $u$-substitution.}\par
+Evaluate the integral: \[ \int \frac{e^{2x}}{1 + e^{4x}} \, dx \]
+\vspace{1.1in}
+
+\section*{Part II: Exam 2 review}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 6}}\quad\textbf{(Section 7.2: Integration by parts)}\par\nopagebreak
+{\small\itshape From Exam 2 Practice 3, Problem 1.}\par
+{\small\itshape Formulas: Integration by parts (7.2), LIATE (choosing $u$), Power rule.}\par
+Evaluate \[I = \int x^4 \ln x \, dx\]
+\vspace{1.1in}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 7}}\quad\textbf{(Section 7.2: Integration by parts, tabular method)}\par\nopagebreak
+{\small\itshape From Exam 2 Practice 3, Problem 2.}\par
+{\small\itshape Formulas: Integration by parts (7.2), Tabular method (7.2).}\par
+Evaluate \[I = \int x^3 e^{2x} \, dx\]
+\vspace{1.1in}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 8}}\quad\textbf{(Section 7.2: Integration by parts, definite integral)}\par\nopagebreak
+{\small\itshape From Exam 2 Practice 3, Problem 4.}\par
+{\small\itshape Formulas: Integration by parts (7.2), LIATE (choosing $u$), Power rule.}\par
+Evaluate the definite integral \[\int_1^e \frac{\ln x}{x^2} \, dx\]
+\vspace{1.1in}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 9}}\quad\textbf{(Section 7.3: Powers of sine and cosine)}\par\nopagebreak
+{\small\itshape From Exam 2 Practice 3, Problem 6.}\par
+{\small\itshape Formulas: Pythagorean identity (7.3), Odd-power rule (7.3), Power rule.}\par
+Evaluate \[I = \int \sin^4 x \cos^3 x \, dx\]
+\vspace{1.1in}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 10}}\quad\textbf{(Section 7.3: Product-to-sum)}\par\nopagebreak
+{\small\itshape From Exam 2 Practice 3, Problem 7.}\par
+{\small\itshape Formulas: Product-to-sum (7.3), Basic trig integrals.}\par
+Evaluate \[I = \int \sin 5x \sin 2x \, dx\]
+\vspace{1.1in}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 11}}\quad\textbf{(Section 7.5: Partial fractions, distinct linear factors)}\par\nopagebreak
+{\small\itshape From Exam 2 Practice 3, Problem 9.}\par
+{\small\itshape Formulas: Partial fractions, distinct factors (7.5), Integral of $1/(ax+b)$.}\par
+Evaluate \[\int \frac{5}{(x+1)(3x-2)} \, dx\]
+\vspace{1.1in}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 12}}\quad\textbf{(Section 7.5: Partial fractions, repeated linear factor)}\par\nopagebreak
+{\small\itshape From Exam 2 Practice 3, Problem 10.}\par
+{\small\itshape Formulas: Partial fractions, repeated factor (7.5), Integral of $1/(ax+b)$, Power rule.}\par
+Evaluate \[\int \frac{16}{x^2(x-4)} \, dx\]
+\vspace{1.1in}
+
+\section*{Part III: Exam 3 review}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 13}}\quad\textbf{(Section 9.3: Geometric series)}\par\nopagebreak
+{\small\itshape From Exam 3 Practice 3, Problem 7.}\par
+{\small\itshape Formulas: Geometric series (9.3).}\par
+Determine whether \(\displaystyle\sum_{k=1}^{\infty} \frac{3^{k}}{2^{k+1}} = \frac{3}{4} + \frac{9}{8} + \frac{27}{16} + \cdots\) converges. If it converges, find its sum.
+\vspace{1.1in}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 14}}\quad\textbf{(Section 9.3: Telescoping sums)}\par\nopagebreak
+{\small\itshape From Exam 3 Practice 3, Problem 8.}\par
+{\small\itshape Formulas: Telescoping series (9.3), Log rule.}\par
+Find a closed form for \(s_n\) for \(\displaystyle\sum_{k=1}^{\infty} \ln\!\left(\frac{k}{k+1}\right)\), then determine whether the series converges. If it converges, find its sum.
+\vspace{1.1in}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 15}}\quad\textbf{(Section 9.4: $p$-series)}\par\nopagebreak
+{\small\itshape From Exam 3 Practice 3, Problem 9.}\par
+{\small\itshape Formulas: $p$-series test (9.4).}\par
+Identify \(p\) and determine whether each series converges: \[
+\text{(a)}\ \sum_{k=1}^{\infty} \frac{1}{k\sqrt{k}} \qquad \text{(b)}\ \sum_{k=1}^{\infty} \frac{\sqrt[4]{k}}{k} \qquad \text{(c)}\ \sum_{k=1}^{\infty} \frac{1}{\sqrt[5]{k^{6}}}
+\]
+\vspace{1.1in}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 16}}\quad\textbf{(Section 9.7: Taylor polynomials)}\par\nopagebreak
+{\small\itshape From Exam 3 Practice 3, Problem 10.}\par
+{\small\itshape Formulas: Taylor polynomial (9.7), Derivative of $e^{ax}$.}\par
+Find the first four Taylor polynomials for \(f(x) = e^{2x}\) about \(x = 1\).
+\vspace{1.1in}
+
+\section*{Part IV: Approximating with Taylor and Maclaurin polynomials}
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 17}}\quad\textbf{(Section 9.7: Approximating $e^{x}$ with a Maclaurin polynomial)}\par\nopagebreak
+{\small\itshape Formulas: Remainder Estimation Theorem (9.7), Taylor polynomial (9.7), tolerances.}\par
+Use a Maclaurin polynomial for $e^{x}$ to approximate $e$ to (a) two decimal-place accuracy; (b) four decimal-place accuracy.
+\vspace{2.2in}
+
+\end{document}
