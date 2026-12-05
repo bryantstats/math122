@@ -442,8 +442,8 @@ $k$ & $f^{(k)}(x)$ & $f^{(k)}(0)$ & term $\dfrac{f^{(k)}(0)}{k!}(1)^k$ & bound $
 \end{tabular}\end{center}
 Thus \[P_n(x)=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots+\frac{x^n}{n!}\]
 \st{3}{Find $M$.} We need a bound for $f^{(n+1)}(t)=e^{t}$ on $[0,1]$. Since $e^{t}$ is increasing, its maximum occurs at $t=1$, so $e^{t}\le e$. We cannot use $M=e$, because $e$ is the very quantity we are trying to approximate; but since $e<3$, we take\[M=3.\]
-\st{4}{Remainder bound.} With $|x-x_0|=|1-0|=1$,
-\[|R_n(1)| \le \frac{3}{(n+1)!}\,(1)^{n+1}=\frac{3}{(n+1)!}.\]
+\st{4}{Remainder bound.} Substitute $M=3$, $x=1$ and $x_0=0$ into the Remainder Estimation Theorem:
+\[|R_n(1)|\le\frac{M}{(n+1)!}\,|x-x_0|^{n+1}=\frac{3}{(n+1)!}\,|1-0|^{n+1}=\frac{3}{(n+1)!}.\]
 \st{5}{Table.} Use the last column of the table above.
 
 \pt{a} Tolerance $0.005$: $\dfrac{3}{(n+1)!}\le 0.005$, i.e.\ $(n+1)!\ge 600$. The bound for $k=5$ is $0.0250000$ (too large); for $k=6$ it is $0.0041667$. So $n+1=6$, i.e.\ $\boldsymbol{n=5}$.
