@@ -328,7 +328,20 @@ From the third equation, \(B = -2\). The second equation gives \(-2A = 2\), so \
 \[\int \frac{4}{x^2(x-2)}\,dx = -\ln|x| + \frac{2}{x} + \ln|x-2| + C = \ln\left|\frac{x-2}{x}\right| + \frac{2}{x} + C\]
 
 \section*{Part III: Exam 3 review}
-\par\medskip\noindent{\color{pr}\large\textbf{Problem 13}}\quad\textbf{(Section 9.3: Geometric series)}\par\nopagebreak
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 13}}\quad\textbf{(Section 9.1: Recursive sequences)}\par\nopagebreak
+Assume the sequence \(a_1 = 1\), \(a_{n+1} = \frac12\left(a_n + \frac{7}{a_n}\right)\) converges and all of its terms are positive. Find its limit.
+\begin{formbox}
+\textbf{Recursive sequence (9.1):}\ \ if $a_n\to L$, then also $a_{n+1}\to L$; take the limit of both sides of $a_{n+1}=f(a_n)$ and solve $L=f(L)$\par
+\end{formbox}
+Let \(L = \lim_{n\to+\infty} a_n\). Then also \(a_{n+1} \to L\), and \(L > 0\) since the terms are positive. Take the limit of both sides of the recursion: \[
+L = \frac12\left(L + \frac{7}{L}\right) \;\Longrightarrow\; 2L = L + \frac7L \;\Longrightarrow\; L = \frac7L \;\Longrightarrow\; L^{2} = 7.
+\]
+
+So \(L = \pm\sqrt7\). All terms are positive, so \(L \ne -\sqrt7\).
+
+\textbf{Answer:} \(L = \sqrt7 \approx 2.64575\).
+
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 14}}\quad\textbf{(Section 9.3: Geometric series)}\par\nopagebreak
 Determine whether \(\displaystyle\sum_{k=1}^{\infty} \frac{(-1)^{k+1}\, 6}{7^{k}} = \frac{6}{7} - \frac{6}{49} + \frac{6}{343} - \cdots\) converges. If it converges, find its sum.
 \begin{formbox}
 \textbf{Geometric series (9.3):}\ \ $\displaystyle\sum_{k=0}^{\infty}ar^{k}=\frac{a}{1-r}\ \text{ if }|r|<1\ (a=\text{first term});\ \text{diverges if }|r|\ge1$\par
@@ -340,7 +353,7 @@ Since \(|r| = \dfrac17 < 1\), the series converges: \[
 \]
 
 \textbf{Answer:} converges, sum \(= \dfrac34\).
-\par\medskip\noindent{\color{pr}\large\textbf{Problem 14}}\quad\textbf{(Section 9.3: Telescoping sums)}\par\nopagebreak
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 15}}\quad\textbf{(Section 9.3: Telescoping sums)}\par\nopagebreak
 Find a closed form for \(s_n\) for \(\displaystyle\sum_{k=1}^{\infty} \frac{6}{k^{2} + 3k}\), then determine whether the series converges. If it converges, find its sum.
 \begin{formbox}
 \textbf{Partial fractions, distinct factors (7.5):}\ \ $\dfrac{P(x)}{(x-a)(x-b)}=\dfrac{A}{x-a}+\dfrac{B}{x-b}$\par
@@ -358,7 +371,7 @@ s_n = 2 + 1 + \frac23 - \frac{2}{n+1} - \frac{2}{n+2} - \frac{2}{n+3} = \frac{11
 \] Then \(\displaystyle\lim_{n\to+\infty} s_n = \frac{11}{3} - 0 - 0 - 0 = \frac{11}{3}\).
 
 \textbf{Answer:} \(s_n = \dfrac{11}{3} - \dfrac{2}{n+1} - \dfrac{2}{n+2} - \dfrac{2}{n+3}\); the series converges, sum \(= \dfrac{11}{3}\).
-\par\medskip\noindent{\color{pr}\large\textbf{Problem 15}}\quad\textbf{(Section 9.4: $p$-series)}\par\nopagebreak
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 16}}\quad\textbf{(Section 9.4: $p$-series)}\par\nopagebreak
 Identify \(p\) and determine whether each series converges: \[
 \text{(a)}\ \sum_{k=1}^{\infty} \frac{1}{\sqrt[4]{k^{5}}} \qquad \text{(b)}\ \sum_{k=1}^{\infty} \frac{\sqrt[3]{k}}{k} \qquad \text{(c)}\ \sum_{k=1}^{\infty} \frac{k^{2}}{k^{4}\sqrt{k}}
 \]
@@ -376,7 +389,7 @@ Recall: \(\sum \dfrac{1}{k^p}\) converges if \(p > 1\) and diverges if \(p \le 1
 \item
   \(\dfrac{k^{2}}{k^{4}\cdot k^{1/2}} = \dfrac{k^{2}}{k^{9/2}} = \dfrac{1}{k^{9/2 - 2}} = \dfrac{1}{k^{5/2}}\), so \(p = \dfrac52 > 1\): \textbf{converges}.
 \end{enumerate}
-\par\medskip\noindent{\color{pr}\large\textbf{Problem 16}}\quad\textbf{(Section 9.7: Taylor polynomials)}\par\nopagebreak
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 17}}\quad\textbf{(Section 9.7: Taylor polynomials)}\par\nopagebreak
 Find the first four Taylor polynomials for \(f(x) = \cos x\) about \(x = \pi/6\).
 \begin{formbox}
 \textbf{Taylor polynomial (9.7):}\ \ $p_n(x)=\displaystyle\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^{k}\qquad(x_0=0:\ \text{Maclaurin})$\par
@@ -406,7 +419,7 @@ p_3(x) &= \tfrac{\sqrt3}{2} - \tfrac12\left(x-\tfrac\pi6\right) - \tfrac{\sqrt3}
 \]
 
 \section*{Part IV: Approximating with Taylor and Maclaurin polynomials}
-\par\medskip\noindent{\color{pr}\large\textbf{Problem 17}}\quad\textbf{(Section 9.7: Approximating $\cos x$ with a Taylor polynomial)}\par\nopagebreak
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 18}}\quad\textbf{[12 points]}\quad\textbf{(Section 9.7: Approximating $\cos x$ with a Taylor polynomial)}\par\nopagebreak
 Use a Taylor polynomial for $\cos x$ to approximate $\cos 1$ to (a) two decimal-place accuracy; (b) four decimal-place accuracy.
 \begin{formbox}
 \textbf{Remainder Estimation Theorem (9.7):}\ \ $|f^{(n+1)}(t)|\le M\text{ between }x_0\text{ and }x\ \Rightarrow\ |R_n(x)|\le\dfrac{M}{(n+1)!}\,|x-x_0|^{n+1}$\par

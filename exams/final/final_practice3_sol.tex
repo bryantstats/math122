@@ -340,7 +340,20 @@ From the third equation, \(B = -5\). The second equation gives \(-5A = 5\), so \
 \[\int \frac{25}{x^2(x-5)}\,dx = -\ln|x| + \frac{5}{x} + \ln|x-5| + C = \ln\left|\frac{x-5}{x}\right| + \frac{5}{x} + C\]
 
 \section*{Part III: Exam 3 review}
-\par\medskip\noindent{\color{pr}\large\textbf{Problem 13}}\quad\textbf{(Section 9.3: Geometric series)}\par\nopagebreak
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 13}}\quad\textbf{(Section 9.1: Recursive sequences)}\par\nopagebreak
+Assume the sequence \(a_1 = 1\), \(a_{n+1} = \dfrac{12}{1 + a_n}\) converges and all of its terms are positive. Find its limit.
+\begin{formbox}
+\textbf{Recursive sequence (9.1):}\ \ if $a_n\to L$, then also $a_{n+1}\to L$; take the limit of both sides of $a_{n+1}=f(a_n)$ and solve $L=f(L)$\par
+\end{formbox}
+Let \(L = \lim_{n\to+\infty} a_n\). Then also \(a_{n+1} \to L\). Take the limit of both sides of the recursion: \[
+L = \frac{12}{1 + L} \;\Longrightarrow\; L(1 + L) = 12 \;\Longrightarrow\; L^{2} + L - 12 = 0 \;\Longrightarrow\; (L + 4)(L - 3) = 0.
+\]
+
+So \(L = 3\) or \(L = -4\). All terms are positive, so \(L \ne -4\).
+
+\textbf{Answer:} \(L = 3\).
+
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 14}}\quad\textbf{(Section 9.3: Geometric series)}\par\nopagebreak
 Determine whether \(\displaystyle\sum_{k=1}^{\infty} \frac{5^{k}}{2^{k+1}} = \frac{5}{4} + \frac{25}{8} + \frac{125}{16} + \cdots\) converges. If it converges, find its sum.
 \begin{formbox}
 \textbf{Geometric series (9.3):}\ \ $\displaystyle\sum_{k=0}^{\infty}ar^{k}=\frac{a}{1-r}\ \text{ if }|r|<1\ (a=\text{first term});\ \text{diverges if }|r|\ge1$\par
@@ -350,7 +363,7 @@ The first term (\(k = 1\)) is \(a = \dfrac54\). Each term is the previous one ti
 Since \(|r| = \dfrac52 \ge 1\), the series diverges. (Also, the terms \(\dfrac{5^k}{2^{k+1}} = \dfrac12\left(\dfrac52\right)^k \to +\infty\), not \(0\).)
 
 \textbf{Answer:} diverges.
-\par\medskip\noindent{\color{pr}\large\textbf{Problem 14}}\quad\textbf{(Section 9.3: Telescoping sums)}\par\nopagebreak
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 15}}\quad\textbf{(Section 9.3: Telescoping sums)}\par\nopagebreak
 Find a closed form for \(s_n\) for \(\displaystyle\sum_{k=1}^{\infty} \ln\!\left(\frac{k+1}{k+2}\right)\), then determine whether the series converges. If it converges, find its sum.
 \begin{formbox}
 \textbf{Telescoping series (9.3):}\ \ $\displaystyle\sum_{k=1}^{\infty}a_k=\lim_{n\to\infty}s_n,\qquad s_n=a_1+a_2+\cdots+a_n$\par
@@ -368,7 +381,7 @@ s_n = \ln 2 - \ln(n+2).
 \] Then \(\displaystyle\lim_{n\to+\infty} s_n = \lim_{n\to+\infty} \left(\ln 2 - \ln(n+2)\right) = -\infty\).
 
 \textbf{Answer:} \(s_n = \ln 2 - \ln(n+2)\); the series diverges.
-\par\medskip\noindent{\color{pr}\large\textbf{Problem 15}}\quad\textbf{(Section 9.4: $p$-series)}\par\nopagebreak
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 16}}\quad\textbf{(Section 9.4: $p$-series)}\par\nopagebreak
 Identify \(p\) and determine whether each series converges: \[
 \text{(a)}\ \sum_{k=1}^{\infty} \frac{1}{k\sqrt[3]{k}} \qquad \text{(b)}\ \sum_{k=1}^{\infty} \frac{\sqrt[3]{k}}{k} \qquad \text{(c)}\ \sum_{k=1}^{\infty} \frac{1}{\sqrt[5]{k^{4}}}
 \]
@@ -386,7 +399,7 @@ Recall: \(\sum \dfrac{1}{k^p}\) converges if \(p > 1\) and diverges if \(p \le 1
 \item
   \(\dfrac{1}{\sqrt[5]{k^{4}}} = \dfrac{1}{k^{4/5}}\), so \(p = \dfrac45 \le 1\): \textbf{diverges}.
 \end{enumerate}
-\par\medskip\noindent{\color{pr}\large\textbf{Problem 16}}\quad\textbf{(Section 9.7: Taylor polynomials)}\par\nopagebreak
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 17}}\quad\textbf{(Section 9.7: Taylor polynomials)}\par\nopagebreak
 Find the first four Taylor polynomials for \(f(x) = e^{3x}\) about \(x = 1\).
 \begin{formbox}
 \textbf{Taylor polynomial (9.7):}\ \ $p_n(x)=\displaystyle\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^{k}\qquad(x_0=0:\ \text{Maclaurin})$\par
@@ -418,7 +431,7 @@ p_3(x) &= e^{3} + 3e^{3}(x-1) + \tfrac92 e^{3}(x-1)^2 + \frac{27e^{3}}{3!}(x-1)^
 \]
 
 \section*{Part IV: Approximating with Taylor and Maclaurin polynomials}
-\par\medskip\noindent{\color{pr}\large\textbf{Problem 17}}\quad\textbf{(Section 9.7: Approximating $e^{x}$ with a Taylor polynomial)}\par\nopagebreak
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 18}}\quad\textbf{[12 points]}\quad\textbf{(Section 9.7: Approximating $e^{x}$ with a Taylor polynomial)}\par\nopagebreak
 Use a Taylor polynomial for $e^{x}$ to approximate $e$ to (a) two decimal-place accuracy; (b) four decimal-place accuracy.
 \begin{formbox}
 \textbf{Remainder Estimation Theorem (9.7):}\ \ $|f^{(n+1)}(t)|\le M\text{ between }x_0\text{ and }x\ \Rightarrow\ |R_n(x)|\le\dfrac{M}{(n+1)!}\,|x-x_0|^{n+1}$\par

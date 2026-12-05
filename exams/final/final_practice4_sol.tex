@@ -332,7 +332,20 @@ From the third equation, \(B = 4\). The second equation gives \(A = -4\). The fi
 \[\int \frac{4}{x^2(x+1)}\,dx = -4\ln|x| - \frac{4}{x} + 4\ln|x+1| + C = 4\ln\left|\frac{x+1}{x}\right| - \frac{4}{x} + C\]
 
 \section*{Part III: Exam 3 review}
-\par\medskip\noindent{\color{pr}\large\textbf{Problem 13}}\quad\textbf{(Section 9.3: Geometric series)}\par\nopagebreak
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 13}}\quad\textbf{(Section 9.1: Recursive sequences)}\par\nopagebreak
+Assume the sequence \(a_1 = 2\), \(a_{n+1} = 3 + \dfrac{10}{a_n}\) converges and all of its terms are positive. Find its limit.
+\begin{formbox}
+\textbf{Recursive sequence (9.1):}\ \ if $a_n\to L$, then also $a_{n+1}\to L$; take the limit of both sides of $a_{n+1}=f(a_n)$ and solve $L=f(L)$\par
+\end{formbox}
+Let \(L = \lim_{n\to+\infty} a_n\). Then also \(a_{n+1} \to L\). Take the limit of both sides of the recursion: \[
+L = 3 + \frac{10}{L} \;\Longrightarrow\; L^{2} = 3L + 10 \;\Longrightarrow\; L^{2} - 3L - 10 = 0 \;\Longrightarrow\; (L - 5)(L + 2) = 0.
+\]
+
+So \(L = 5\) or \(L = -2\). All terms are positive, so \(L \ne -2\).
+
+\textbf{Answer:} \(L = 5\).
+
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 14}}\quad\textbf{(Section 9.3: Geometric series)}\par\nopagebreak
 Determine whether \(\displaystyle\sum_{k=2}^{\infty} \frac{2^{k+1}}{5^{k}} = \frac{8}{25} + \frac{16}{125} + \frac{32}{625} + \cdots\) converges. If it converges, find its sum.
 \begin{formbox}
 \textbf{Geometric series (9.3):}\ \ $\displaystyle\sum_{k=0}^{\infty}ar^{k}=\frac{a}{1-r}\ \text{ if }|r|<1\ (a=\text{first term});\ \text{diverges if }|r|\ge1$\par
@@ -344,7 +357,7 @@ Since \(|r| = \dfrac25 < 1\), the series converges, with sum \[
 \]
 
 \textbf{Answer:} converges to \(\dfrac{8}{15}\).
-\par\medskip\noindent{\color{pr}\large\textbf{Problem 14}}\quad\textbf{(Section 9.3: Telescoping sums)}\par\nopagebreak
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 15}}\quad\textbf{(Section 9.3: Telescoping sums)}\par\nopagebreak
 Find a closed form for \(s_n\) for \(\displaystyle\sum_{k=1}^{\infty} \frac{1}{(2k-1)(2k+1)}\), then determine whether the series converges. If it converges, find its sum.
 \begin{formbox}
 \textbf{Partial fractions, distinct factors (7.5):}\ \ $\dfrac{P(x)}{(x-a)(x-b)}=\dfrac{A}{x-a}+\dfrac{B}{x-b}$\par
@@ -372,7 +385,7 @@ s_n = \frac12\left(1 - \frac{1}{2n+1}\right).
 \] Then \(\displaystyle\lim_{n\to+\infty} s_n = \frac12(1 - 0) = \frac12\).
 
 \textbf{Answer:} \(s_n = \dfrac12\left(1 - \dfrac{1}{2n+1}\right)\); the series converges to \(\dfrac12\).
-\par\medskip\noindent{\color{pr}\large\textbf{Problem 15}}\quad\textbf{(Section 9.4: $p$-series)}\par\nopagebreak
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 16}}\quad\textbf{(Section 9.4: $p$-series)}\par\nopagebreak
 Identify \(p\) and determine whether each series converges: \[
 \text{(a)}\ \sum_{k=1}^{\infty} \frac{1}{\sqrt[3]{k}} \qquad \text{(b)}\ \sum_{k=1}^{\infty} \frac{k^{2}}{k^{4}\sqrt{k}} \qquad \text{(c)}\ \sum_{k=1}^{\infty} \frac{\sqrt{k}}{k\sqrt{k}}
 \]
@@ -390,7 +403,7 @@ Recall: \(\sum \dfrac{1}{k^p}\) converges if \(p > 1\) and diverges if \(p \le 1
 \item
   \(\dfrac{k^{1/2}}{k\cdot k^{1/2}} = \dfrac{1}{k}\), so \(p = 1 \le 1\) (the harmonic series): \textbf{diverges}.
 \end{enumerate}
-\par\medskip\noindent{\color{pr}\large\textbf{Problem 16}}\quad\textbf{(Section 9.7: Taylor polynomials)}\par\nopagebreak
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 17}}\quad\textbf{(Section 9.7: Taylor polynomials)}\par\nopagebreak
 Find the first four Taylor polynomials for \(f(x) = \ln x\) about \(x = 1\).
 \begin{formbox}
 \textbf{Taylor polynomial (9.7):}\ \ $p_n(x)=\displaystyle\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^{k}\qquad(x_0=0:\ \text{Maclaurin})$\par
@@ -420,7 +433,7 @@ p_3(x) &= (x-1) - \tfrac12(x-1)^2 + \frac{2}{3!}(x-1)^3 = (x-1) - \tfrac12(x-1)^
 \]
 
 \section*{Part IV: Approximating with Taylor and Maclaurin polynomials}
-\par\medskip\noindent{\color{pr}\large\textbf{Problem 17}}\quad\textbf{(Section 9.7: Approximating $\sin x$ with a Taylor polynomial)}\par\nopagebreak
+\par\medskip\noindent{\color{pr}\large\textbf{Problem 18}}\quad\textbf{[12 points]}\quad\textbf{(Section 9.7: Approximating $\sin x$ with a Taylor polynomial)}\par\nopagebreak
 Use a Taylor polynomial for $\sin x$ to approximate $\sin(0.5)$ to (a) two decimal-place accuracy; (b) four decimal-place accuracy.
 \begin{formbox}
 \textbf{Remainder Estimation Theorem (9.7):}\ \ $|f^{(n+1)}(t)|\le M\text{ between }x_0\text{ and }x\ \Rightarrow\ |R_n(x)|\le\dfrac{M}{(n+1)!}\,|x-x_0|^{n+1}$\par
